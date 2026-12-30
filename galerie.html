@@ -1884,22 +1884,12 @@ footer, #audioPanel, #backToTop {
 
 
 /* ============================================================
-   PROTECTION ANTI-CAPTURE / ANTI-COPIE
+   PROTECTION CAPTURE MOBILE — D3S
    ============================================================ */
-
-/* Empêche la sélection, le clic droit, le drag */
-img, video, .gallery-card, .gallery-item {
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-    -webkit-user-drag: none;
-    -webkit-touch-callout: none;
-    pointer-events: auto;
-}
-
-/* Overlay plein écran (message avec logo) */
-.screenshot-shield {
+/* ============================================================
+   OVERLAY ANTI-CAPTURE — D3S
+   ============================================================ */
+.capture-overlay {
     position: fixed;
     inset: 0;
     background: rgba(10, 31, 26, 0.97);
@@ -1914,13 +1904,12 @@ img, video, .gallery-card, .gallery-item {
     opacity: 0;
     transition: opacity 0.35s ease;
 }
-
-.screenshot-shield.active {
+.capture-overlay.active {
     display: flex;
     opacity: 1;
 }
 
-.shield-content {
+.capture-card {
     max-width: 480px;
     background: linear-gradient(135deg, #0d2b22 0%, #0a1f1a 100%);
     border: 2px solid rgba(212, 175, 55, 0.5);
@@ -1928,62 +1917,54 @@ img, video, .gallery-card, .gallery-item {
     padding: 40px 32px;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
                 0 0 60px rgba(212, 175, 55, 0.15);
-    animation: shieldPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: capturePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-
-@keyframes shieldPop {
+@keyframes capturePop {
     from { transform: scale(0.85); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+    to   { transform: scale(1);    opacity: 1; }
 }
 
-.shield-logo {
+.capture-logo {
     width: 96px;
     height: 96px;
     margin: 0 auto 20px;
     border-radius: 50%;
-    background: var(--gradient-gold, linear-gradient(135deg, #d4af37, #b8941f));
+    background: linear-gradient(135deg, #d4af37, #b8941f);
     display: flex;
     align-items: center;
     justify-content: center;
     border: 3px solid #fff;
     box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
     overflow: hidden;
-    animation: shieldPulse 2s ease-in-out infinite;
+    animation: capturePulse 2s ease-in-out infinite;
 }
-
-@keyframes shieldPulse {
+@keyframes capturePulse {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+    50%      { transform: scale(1.05); }
 }
-
-.shield-logo img {
+.capture-logo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
 }
 
-.shield-title {
+.capture-title {
     font-family: 'Marcellus', serif;
     font-size: 1.6rem;
     color: #d4af37;
     margin: 0 0 12px;
     letter-spacing: 0.5px;
 }
-
-.shield-text {
+.capture-text {
     color: rgba(255, 255, 255, 0.85);
     font-size: 0.92rem;
     line-height: 1.7;
     margin: 0 0 20px;
 }
+.capture-text strong { color: #d4af37; font-weight: 600; }
 
-.shield-text strong {
-    color: #d4af37;
-    font-weight: 600;
-}
-
-.shield-brand {
+.capture-brand {
     display: inline-block;
     padding: 6px 18px;
     background: rgba(212, 175, 55, 0.12);
@@ -1994,105 +1975,112 @@ img, video, .gallery-card, .gallery-item {
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
+    margin-bottom: 20px;
 }
 
-/* Watermark discret (logo D3S) sur les images */
-.image-watermark {
-    position: fixed;
-    bottom: 90px;
-    left: 20px;
-    display: flex;
+.capture-close {
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(10, 31, 26, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(212, 175, 55, 0.4);
+    color: #fff;
+    padding: 10px 22px;
     border-radius: 50px;
-    padding: 6px 14px 6px 6px;
-    z-index: 9990;
-    pointer-events: none;
-    backdrop-filter: blur(10px);
-    opacity: 0.9;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.capture-close:hover {
+    background: linear-gradient(135deg, #d4af37, #b8941f);
+    color: #0a1f1a;
+    border-color: #d4af37;
 }
 
-.image-watermark img {
-    width: 26px;
-    height: 26px;
+/* ============================================================
+   WATERMARK PERMANENT AU CENTRE DES IMAGES
+   ============================================================ */
+.gallery-card,
+.gallery-item {
+    position: relative;
+}
+
+.gallery-card::before,
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background: url('images/logo.png') center/contain no-repeat;
+    opacity: 0.75;
+    z-index: 3;
+    pointer-events: none;
     border-radius: 50%;
-    object-fit: cover;
-    border: 1.5px solid #d4af37;
-}
-
-.image-watermark span {
-    color: #d4af37;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-/* Effet "image protégée" au survol */
-.gallery-card img,
-.gallery-item img,
-.xassida-section img {
-    pointer-events: none;
-    -webkit-user-drag: none;
-    -khtml-user-drag: none;
-    -moz-user-drag: none;
-    -o-user-drag: none;
+    border: 2px solid #d4af37;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
 }
 
 .gallery-card::after,
 .gallery-item::after {
-    content: '';
+    content: '© D3S';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, transparent 60%, rgba(212, 175, 55, 0.08) 100%);
+    top: calc(50% + 50px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d4af37;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    z-index: 3;
     pointer-events: none;
-    z-index: 1;
+    white-space: nowrap;
 }
 
-/* Mobile : désactive le menu contextuel */
-@media (hover: none) and (pointer: coarse) {
-    img {
-        -webkit-touch-callout: none;
-        -webkit-user-select: none;
-        user-select: none;
-    }
+/* Désactive clic droit / drag / sélection sur images */
+img {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
 }
 
 /* Responsive */
 @media (max-width: 480px) {
-    .shield-content { padding: 32px 22px; border-radius: 20px; }
-    .shield-logo { width: 80px; height: 80px; margin-bottom: 16px; }
-    .shield-title { font-size: 1.35rem; }
-    .shield-text { font-size: 0.85rem; }
-    .image-watermark { bottom: 80px; left: 15px; padding: 5px 12px 5px 5px; }
-    .image-watermark img { width: 22px; height: 22px; }
-    .image-watermark span { font-size: 0.65rem; }
+    .capture-card { padding: 32px 22px; border-radius: 20px; }
+    .capture-logo { width: 80px; height: 80px; margin-bottom: 16px; }
+    .capture-title { font-size: 1.35rem; }
+    .capture-text { font-size: 0.85rem; }
+    .gallery-card::before,
+    .gallery-item::before { width: 56px; height: 56px; }
+    .gallery-card::after,
+    .gallery-item::after { top: calc(50% + 40px); font-size: 0.65rem; }
 }
     </style>
 </head>
 <body>
-    <!-- ============ OVERLAY PROTECTION CAPTURE ============ -->
-<div id="screenshotShield" class="screenshot-shield" aria-hidden="true">
-    <div class="shield-content">
-        <div class="shield-logo">
+    <!-- ============ OVERLAY ANTI-CAPTURE ============ -->
+<div id="captureOverlay" class="capture-overlay" aria-hidden="true">
+    <div class="capture-card">
+        <div class="capture-logo">
             <img src="images/logo.png" alt="Logo Dahira D3S">
         </div>
-        <h2 class="shield-title">Contenu protégé</h2>
-        <p class="shield-text">
+        <h2 class="capture-title">Capture détectée</h2>
+        <p class="capture-text">
             Les images de la <strong>Dahira Sope Serigne Saliou</strong> sont protégées.<br>
-            Toute capture ou reproduction est interdite sans autorisation.
+            Merci de ne pas diffuser vos captures sans autorisation.
         </p>
-        <div class="shield-brand">D3S • Unité • Foi • Héritage</div>
+        <div class="capture-brand">D3S • Unité • Foi • Héritage</div>
+        <button type="button" class="capture-close" id="captureClose">
+            <i class="fas fa-times"></i> Fermer
+        </button>
     </div>
 </div>
-
-<!-- ============ IMAGE PROTECTION OVERLAY (sur les images) ============ -->
-<div id="imageWatermark" class="image-watermark" aria-hidden="true">
-    <img src="images/logo.png" alt="D3S">
-    <span>© D3S</span>
-</div>
-
     <!-- ============ BOUTON BACK TO TOP ============ -->
     <button id="backToTop" type="button" aria-label="Retour en haut" title="Retour en haut">
         <span class="tooltip-text">Retour en haut</span>
@@ -4152,137 +4140,138 @@ img, video, .gallery-card, .gallery-item {
 (function () {
     'use strict';
 
-    const shield = document.getElementById('screenshotShield');
-    const watermark = document.getElementById('imageWatermark');
+    const overlay = document.getElementById('captureOverlay');
+    const closeBtn = document.getElementById('captureClose');
+    if (!overlay) return;
 
-    // Afficher l'overlay avec le logo
-    let shieldTimer = null;
-    function showShield(reason) {
-        if (!shield) return;
-        shield.classList.add('active');
-        clearTimeout(shieldTimer);
-        shieldTimer = setTimeout(() => {
-            shield.classList.remove('active');
-        }, 3200);
+    let lastHidden = 0;
+    let shown = false;
+
+    function showOverlay() {
+        if (shown) return;
+        shown = true;
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
     }
 
-    // ===== 1) Détection touche PrintScreen / Impr. écran =====
-    document.addEventListener('keyup', function (e) {
-        if (e.key === 'PrintScreen' || e.keyCode === 44) {
-            showShield('printscreen');
+    function hideOverlay() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+        shown = false;
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', hideOverlay);
+    overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) hideOverlay();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && shown) hideOverlay();
+    });
+
+    // ---- 1) Mobile : détection retour après capture ----
+    // La capture met souvent l'onglet en arrière-plan puis revient.
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+            lastHidden = Date.now();
+        } else {
+            const away = Date.now() - lastHidden;
+            if (lastHidden && away > 300 && away < 5000) {
+                showOverlay();
+            }
+            lastHidden = 0;
+        }
+    });
+
+    // ---- 2) Mobile : perte de focus ----
+    window.addEventListener('blur', function () {
+        lastHidden = Date.now();
+    });
+    window.addEventListener('focus', function () {
+        const away = Date.now() - lastHidden;
+        if (lastHidden && away > 300 && away < 5000) {
+            showOverlay();
+        }
+        lastHidden = 0;
+    });
+
+    // ---- 3) Desktop : raccourcis clavier ----
+    document.addEventListener('keydown', function (e) {
+        const key = e.key;
+        const code = e.code;
+
+        // PrintScreen
+        if (key === 'PrintScreen' || code === 'PrintScreen') {
+            e.preventDefault();
+            showOverlay();
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText('Capture bloquée — © Dahira D3S').catch(() => {});
             }
         }
+
+        // Windows : Win + Shift + S
+        if (e.metaKey && e.shiftKey && (key === 'S' || key === 's')) {
+            e.preventDefault();
+            showOverlay();
+        }
+
+        // Mac : Cmd + Shift + 3/4/5
+        if (e.metaKey && e.shiftKey && ['3', '4', '5'].includes(key)) {
+            e.preventDefault();
+            showOverlay();
+        }
+
+        // Ctrl/Cmd + P (imprimer)
+        if ((e.ctrlKey || e.metaKey) && (key === 'p' || key === 'P')) {
+            e.preventDefault();
+            showOverlay();
+        }
+
+        // Ctrl/Cmd + S (enregistrer)
+        if ((e.ctrlKey || e.metaKey) && (key === 's' || key === 'S')) {
+            e.preventDefault();
+            showOverlay();
+        }
     });
 
-    document.addEventListener('keydown', function (e) {
-        // Windows : Win + Shift + S (Capture d'écran)
-        if (e.metaKey && e.shiftKey && (e.key === 'S' || e.key === 's')) {
-            e.preventDefault();
-            showShield('win+shift+s');
-        }
-        // Mac : Cmd + Shift + 3 / 4 / 5
-        if (e.metaKey && e.shiftKey && (e.key === '3' || e.key === '4' || e.key === '5')) {
-            e.preventDefault();
-            showShield('mac-capture');
-        }
-        // Ctrl + P (impression)
-        if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
-            e.preventDefault();
-            showShield('print');
-        }
-        // Ctrl + S (enregistrer)
-        if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
-            e.preventDefault();
-            showShield('save');
-        }
-    });
-
-    // ===== 2) Détection clic droit =====
+    // ---- 4) Clic droit sur image ----
     document.addEventListener('contextmenu', function (e) {
-        if (e.target.tagName === 'IMG' || e.target.closest('.gallery-card, .gallery-item, .xassida-section')) {
+        if (e.target.tagName === 'IMG' ||
+            e.target.closest('.gallery-card, .gallery-item, .lightbox')) {
             e.preventDefault();
-            showShield('right-click');
+            showOverlay();
         }
     });
 
-    // ===== 3) Détection drag & drop des images =====
+    // ---- 5) Drag & drop des images ----
     document.addEventListener('dragstart', function (e) {
         if (e.target.tagName === 'IMG') {
             e.preventDefault();
-            showShield('drag');
+            showOverlay();
         }
     });
 
-    // ===== 4) Détection copie (Ctrl+C / Cmd+C) =====
+    // ---- 6) Copie d'image ----
     document.addEventListener('copy', function (e) {
-        if (window.getSelection().toString().length > 0) {
-            // Autorise la copie de texte, mais pas des images
-            const sel = window.getSelection();
-            if (sel.anchorNode && sel.anchorNode.parentNode &&
-                sel.anchorNode.parentNode.tagName === 'IMG') {
-                e.preventDefault();
-                showShield('copy');
-            }
-        }
-    });
-
-    // ===== 5) Détection mobile : volume bas + power (Android/iOS) =====
-    // Sur mobile, on ne peut pas bloquer, mais on affiche le watermark
-    // et on détecte la perte de focus (souvent liée à une capture)
-    let blurCount = 0;
-    window.addEventListener('blur', function () {
-        blurCount++;
-        if (blurCount > 1) {
-            showShield('blur');
-        }
-    });
-
-    // ===== 6) Détection touche "Impr écran" sur certains claviers =====
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'PrintScreen' || e.code === 'PrintScreen') {
+        const sel = window.getSelection();
+        if (sel.anchorNode && sel.anchorNode.parentNode &&
+            sel.anchorNode.parentNode.tagName === 'IMG') {
             e.preventDefault();
-            showShield('printscreen');
+            showOverlay();
         }
     });
 
-    // ===== 7) Protection des images (désactive le menu long press) =====
+    // ---- 7) Protection de toutes les images ----
     document.querySelectorAll('img').forEach(img => {
         img.addEventListener('contextmenu', e => e.preventDefault());
         img.addEventListener('dragstart', e => e.preventDefault());
         img.addEventListener('selectstart', e => e.preventDefault());
-        // Empêche le "Enregistrer l'image" sur mobile
         img.style.webkitTouchCallout = 'none';
         img.style.webkitUserSelect = 'none';
         img.style.userSelect = 'none';
     });
 
-    // ===== 8) Watermark : s'affiche uniquement sur les pages avec galerie =====
-    if (watermark) {
-        const hasGallery = document.querySelector('.gallery-card, .gallery-item, .gallery-grid, .xassida-grid');
-        if (!hasGallery) {
-            watermark.style.display = 'none';
-        }
-    }
-
-    // ===== 9) Détection DevTools (bonus) =====
-    let devtoolsOpen = false;
-    setInterval(function () {
-        const threshold = 160;
-        const widthDiff = window.outerWidth - window.innerWidth > threshold;
-        const heightDiff = window.outerHeight - window.innerHeight > threshold;
-        if ((widthDiff || heightDiff) && !devtoolsOpen) {
-            devtoolsOpen = true;
-            document.body.style.filter = 'blur(8px)';
-            showShield('devtools');
-        } else if (!widthDiff && !heightDiff && devtoolsOpen) {
-            devtoolsOpen = false;
-            document.body.style.filter = '';
-        }
-    }, 1000);
-
-    console.log('%c🔒 Protection anti-capture active — Dahira D3S', 'background: #0a4d3a; color: #d4af37; padding: 6px 12px; border-radius: 6px; font-weight: bold;');
+    console.log('%c🔒 Protection anti-capture active — Dahira D3S',
+        'background: #0a4d3a; color: #d4af37; padding: 6px 12px; border-radius: 6px; font-weight: bold;');
 })();
     </script>
 </body>
