@@ -31,6 +31,7 @@
     <meta name="twitter:image" content="https://d3s-kl.vercel.app/images/og-image.png">
 
     <link rel="icon" href="/images/logo.png" type="image/png">
+    
 
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
 
@@ -55,6 +56,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <link rel="stylesheet" href="style.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap"
         rel="stylesheet"
@@ -2959,7 +2961,7 @@
             <button class="popup-close" onclick="closeWelcomePopup()" aria-label="Fermer">
                 <i class="fas fa-times"></i>
             </button>
-            <img src="images/issalaye.jpeg" alt="Bienvenue">
+            <img src="images/thiant13.jpeg" alt="Bienvenue">
         </div>
     </div>
 
@@ -2999,38 +3001,100 @@
     </nav>
 
     <!-- HERO -->
-    <section class="hero-section" id="accueil">
-        <div class="container position-relative">
-            <div class="row align-items-center g-4 g-lg-5">
-                <div class="col-lg-6 hero-content" data-aos="fade-up" data-aos-duration="1000">
-                    <div class="badge-hero">
-                        <i class="fas fa-star"></i>
-                        Dahira Sope Serigne Saliou (D3S)
-                    </div>
-                    <h1>Au service de la foi, de l'unité et de l'héritage <span>de Serigne Saliou</span></h1>
-                    <p class="lead">« Unis par la foi, guidés par Serigne Saliou, vers un meilleur demain. »</p>
-                    <div class="d-flex gap-3 flex-wrap">
-                        <button class="btn btn-primary-custom btn-lg" data-bs-toggle="modal" data-bs-target="#joinModal" type="button">
-                            <i class="fas fa-arrow-right me-2"></i>Découvrir la Dahira
-                        </button>
-                        <a href="galerie.html" class="btn btn-outline-gold btn-lg">
-                            <i class="fas fa-play me-2"></i>Voir la vidéo
-                        </a>
-                    </div>
+<section class="hero-section" id="accueil">
+    <!-- Éléments décoratifs de fond -->
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="container position-relative">
+        <div class="row align-items-center g-4 g-lg-5">
+            <!-- Contenu texte -->
+            <div class="col-lg-6 hero-content" data-aos="fade-right" data-aos-duration="1000">
+                <div class="badge-hero" data-aos="fade-down" data-aos-delay="100">
+                    <i class="fas fa-star"></i>
+                    <span>Dahira Sope Serigne Saliou (D3S)</span>
                 </div>
-                <div class="col-lg-6 hero-image text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                    <div class="hero-image-wrapper">
-                        <img src="images/s1.WEBP" alt="Serigne Saliou" loading="lazy">
-                        <div class="hero-image-badge">
-                            <span class="number">20+</span>
-                            <span class="label">Ans d'héritage</span>
-                        </div>
+                
+                <h1 data-aos="fade-up" data-aos-delay="200">
+                    Au service de la foi, de l'unité et de l'héritage 
+                    <span class="highlight-text">de Serigne Saliou</span>
+                </h1>
+                
+                <p class="lead" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    Unis par la foi, guidés par Serigne Saliou, vers un meilleur demain.
+                    <i class="fas fa-quote-right quote-icon"></i>
+                </p>
+                
+                <div class="hero-actions" data-aos="fade-up" data-aos-delay="400">
+                    <button class="btn btn-primary-custom btn-lg" data-bs-toggle="modal" data-bs-target="#joinModal" type="button">
+                        <i class="fas fa-arrow-right me-2"></i>
+                        <span>Découvrir la Dahira</span>
+                    </button>
+                    <a href="galerie.html" class="btn btn-outline-gold btn-lg">
+                        <span class="play-icon"><i class="fas fa-play"></i></span>
+                        <span>Voir la vidéo</span>
+                    </a>
+                </div>
+                
+                <!-- Statistiques rapides avec compteurs animés -->
+                <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="200" data-suffix="+">0</span>
+                        <span class="stat-label">Membres</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="6" data-suffix="+">0</span>
+                        <span class="stat-label">Années</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="15" data-suffix="+">0</span>
+                        <span class="stat-label">Événements</span>
                     </div>
                 </div>
             </div>
-            <div class="arabic-calligraphy font-arabic">﷽</div>
+            
+            <!-- Image -->
+            <div class="col-lg-6 hero-image text-center" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <div class="hero-image-wrapper">
+                    <div class="image-glow"></div>
+                    <img src="images/ser1.jpeg" alt="Serigne Saliou" loading="lazy">
+                    
+                    <!-- Badge flottant -->
+                    <div class="hero-image-badge" data-aos="zoom-in" data-aos-delay="600">
+                        <span class="number">20+</span>
+                        <span class="label">Ans d'héritage</span>
+                    </div>
+                    
+                    <!-- Badge secondaire -->
+                    <div class="hero-image-badge-secondary" data-aos="zoom-in" data-aos-delay="700">
+                        <i class="fas fa-mosque"></i>
+                        <span>Dahira D3S</span>
+                    </div>
+                </div>
+            </div>
         </div>
-    </section>
+        
+        <!-- Calligraphie arabe -->
+        <div class="arabic-calligraphy font-arabic" data-aos="fade-up" data-aos-delay="800">
+            ﷽
+        </div>
+        
+        <!-- Indicateur de scroll -->
+        <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="900">
+            <a href="#a-propos" aria-label="Défiler vers le bas">
+                <span class="scroll-mouse">
+                    <span class="scroll-wheel"></span>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
 
     <!-- ============ SECTION COMPTE À REBOURS ÉVÉNEMENTS ============ -->
     <section class="countdown-section" style="margin-top: 20px;">
@@ -3088,7 +3152,7 @@
                         </div>
                     </div>
                     
-                    <!-- SLIDE 2 : Thiante Annuelle Du Dahira Sope Serigne Saliou (2026) -->
+                    <!-- SLIDE 2 : Thiante Annuelle Du Dahira Sope Serigne Saliou (2026)
                     <div class="countdown-slide">
                         <div class="countdown-card">
                             <div class="countdown-badge">
@@ -3135,7 +3199,7 @@
                                 </a>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
 
                     <!-- SLIDE 2 : Dahira du Samedi -->
                     <div class="countdown-slide">
@@ -3153,12 +3217,12 @@
                                     <h3 class="countdown-event-title">Prochain Dahira du Samedi</h3>
                                     <p class="countdown-event-date">
                                         <i class="far fa-calendar-alt"></i>
-                                        <span class="event-date-display" data-event-date="2026-12-12T20:30:00">Chargement...</span>
+                                        <span class="event-date-display" data-event-date="2027-01-02T20:30:00">Chargement...</span>
                                     </p>
                                 </div>
                             </div>
 
-                            <div class="countdown-timer" data-event-date="2026-12-12T20:30:00">
+                            <div class="countdown-timer" data-event-date="2027-01-02T20:30:00">
                                 <div class="countdown-unit">
                                     <span class="countdown-value cd-days">00</span>
                                     <span class="countdown-label">Jours</span>
@@ -3176,7 +3240,7 @@
                             <div class="countdown-cta">
                                 <p class="countdown-cta-text">
                                     <i class="fas fa-map-marker-alt"></i>
-                                    Dialegne - Kaolack près du Siege de la Dahira
+                                    Dialegne - Kaolack Siege de la Dahira
                                 </p>
                                 <a href="#evenements" class="countdown-cta-btn">
                                     Plus d'infos
@@ -3199,7 +3263,7 @@
 
             <div class="countdown-dots" id="countdownDots">
                 <button class="countdown-dot active" data-slide="0" aria-label="Événement 1"></button>
-                <button class="countdown-dot" data-slide="1" aria-label="Événement 2"></button>
+                <!-- <button class="countdown-dot" data-slide="1" aria-label="Événement 2"></button> -->
                 <button class="countdown-dot" data-slide="2" aria-label="Événement 3"></button>
             </div>
         </div>
@@ -3239,6 +3303,46 @@
             </div>
         </div>
     </section>
+    <!-- SECTION CARROUSEL FILLES 3D -->
+<section class="carousel-3d-section" id="galerie-3d">
+    <div class="carousel-bg">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+    </div>
+
+    <div class="container position-relative">
+        <div class="carousel-header text-center" data-aos="fade-up">
+            <span class="section-badge">
+                <i class="fas fa-images"></i> Galerie D3S
+            </span>
+            <h2>Nos <span class="highlight-text">moments précieux</span></h2>
+            <p class="section-subtitle">
+                Découvrez les moments forts qui forgent notre communauté
+            </p>
+        </div>
+
+        <div class="carousel-3d-wrapper">
+            <div class="carousel-3d-stage">
+                <div class="carousel-3d-track" id="carousel3D"></div>
+            </div>
+
+            <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Image précédente">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Image suivante">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+
+        <div class="carousel-caption-box" id="carouselCaption">
+            <h3 class="caption-title">Chargement...</h3>
+            <p class="caption-desc"></p>
+        </div>
+    </div>
+</section>
 
     <!-- ABOUT -->
     <section class="about-section" id="apropos">
@@ -3309,6 +3413,47 @@
             </div>
         </div>
     </section>
+
+    <!-- SECTION CARROUSEL 3D - GARÇONS -->
+<section class="carousel-3d-section carousel-garcons" id="galerie-garcons">
+    <div class="carousel-bg">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+    </div>
+
+    <div class="container position-relative">
+        <div class="carousel-header text-center" data-aos="fade-up">
+            <span class="section-badge">
+                <i class="fas fa-users"></i> Galerie Garçons
+            </span>
+            <h2>Nos <span class="highlight-text">frères en foi</span></h2>
+            <p class="section-subtitle">
+                Les moments forts de la communauté masculine D3S
+            </p>
+        </div>
+
+        <div class="carousel-3d-wrapper">
+            <div class="carousel-3d-stage">
+                <div class="carousel-3d-track" id="carouselGarcons"></div>
+            </div>
+
+            <button class="carousel-btn carousel-prev" id="garconsPrev" aria-label="Image précédente">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn carousel-next" id="garconsNext" aria-label="Image suivante">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="carousel-dots" id="garconsDots"></div>
+        </div>
+
+        <div class="carousel-caption-box" id="garconsCaption">
+            <h3 class="caption-title">Chargement...</h3>
+            <p class="caption-desc"></p>
+        </div>
+    </div>
+</section>
 
     <!-- EVENTS -->
     <section class="py-5 bg-white" id="evenements">
@@ -3898,6 +4043,7 @@
     </div>
 
     <!-- SCRIPTS -->
+     <script src="script.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
