@@ -29,6 +29,14 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<body>
+<script>
+(function () {
+    const saved = localStorage.getItem('d3s-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+})();
+</script>
 
     <style>
         :root {
@@ -1637,9 +1645,453 @@
                 font-size: 0.88rem;
             }
         }
+
+        /* ============================================================
+   THEME SOMBRE / CLAIR — GALERIE
+   Respecte : #0a4d3a, #d4af37, #faf8f3
+   ============================================================ */
+
+/* ---------- VARIABLES DARK ---------- */
+[data-theme="dark"] {
+    --text-dark: #e8f1ec;
+    --text-muted: #9fb3aa;
+    --bg-cream: #07130f;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+
+    --dark-surface: #0d261e;
+    --dark-surface-2: #0f2f25;
+    --dark-border: rgba(212, 175, 55, 0.18);
+    --dark-border-soft: rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- BASE ---------- */
+[data-theme="dark"] body {
+    background-color: #07130f;
+    color: #e8f1ec;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5 {
+    color: #f3faf6;
+}
+
+/* ---------- NAVBAR ---------- */
+[data-theme="dark"] .navbar {
+    background-color: #0b2119;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .brand-text h5 { color: #f3faf6; }
+[data-theme="dark"] .brand-text span { color: #9fb3aa; }
+[data-theme="dark"] .nav-link { color: #d7e4dc !important; }
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-link.active { color: var(--accent-gold) !important; }
+[data-theme="dark"] .burger-icon span { background: #e8f1ec; }
+[data-theme="dark"] .navbar-collapse {
+    background: #0b2119;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .nav-link { border-bottom-color: rgba(255, 255, 255, 0.06); }
+
+/* ---------- FILTRES ---------- */
+[data-theme="dark"] .gallery-filters {
+    background: #07130f;
+}
+[data-theme="dark"] .filter-btn {
+    background: var(--dark-surface);
+    color: #e8f1ec;
+    border-color: rgba(212, 175, 55, 0.2);
+}
+[data-theme="dark"] .filter-btn:hover {
+    background: #133a2d;
+    color: var(--accent-gold);
+}
+[data-theme="dark"] .filter-btn.active {
+    background: var(--gradient-green);
+    color: #fff;
+    border-color: var(--accent-gold);
+}
+
+/* ---------- GALERIE ---------- */
+[data-theme="dark"] .gallery-section {
+    background: #07130f;
+}
+[data-theme="dark"] .gallery-card {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.12);
+}
+[data-theme="dark"] .gallery-card:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(212, 175, 55, 0.3);
+}
+
+/* ---------- LOAD MORE / NO RESULTS ---------- */
+[data-theme="dark"] .btn-load-more {
+    background: var(--dark-surface);
+    color: #e8f1ec;
+    border-color: var(--accent-gold);
+}
+[data-theme="dark"] .btn-load-more:hover {
+    background: var(--gradient-green);
+    color: #fff;
+}
+[data-theme="dark"] .no-results h4 { color: #f3faf6; }
+
+/* ============================================================
+   HERO GALERIE — GARDE L'IMAGE EN MODE SOMBRE
+   ============================================================ */
+[data-theme="dark"] .gallery-hero {
+    background:
+        linear-gradient(135deg, rgba(10, 31, 26, 0.72) 0%, rgba(18, 58, 46, 0.62) 50%, rgba(13, 43, 34, 0.72) 100%),
+        url('images/thiant9c.jpeg') center/cover no-repeat;
+    background-blend-mode: multiply;
+}
+[data-theme="dark"] .cta-banner {
+    background:
+        linear-gradient(135deg, rgba(10, 31, 26, 0.72) 0%, rgba(13, 43, 34, 0.72) 100%),
+        url('images/thiant4c.jpeg') center/cover no-repeat;
+    background-blend-mode: multiply;
+}
+
+/* ---------- FOOTER ---------- */
+[data-theme="dark"] footer {
+    background: linear-gradient(180deg, #05100c 0%, #030b08 100%);
+}
+
+/* ---------- BACK TO TOP ---------- */
+[data-theme="dark"] #backToTop {
+    background: var(--dark-surface);
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
+}
+
+/* ---------- AUDIO ---------- */
+[data-theme="dark"] #audioPanel {
+    background: var(--dark-surface);
+    border-color: rgba(212, 175, 55, 0.35);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+[data-theme="dark"] #audioPanel .audio-header span { color: #f3faf6; }
+[data-theme="dark"] #audioPanel .audio-header button { color: #9fb3aa; }
+[data-theme="dark"] #audioPanel .volume-wrapper label { color: #9fb3aa; }
+[data-theme="dark"] #audioPanel .volume-slider { background: rgba(255,255,255,0.1); }
+
+[data-theme="dark"] .audio-prompt-card {
+    background: var(--dark-surface);
+    border-color: var(--accent-gold);
+}
+[data-theme="dark"] .audio-prompt-title { color: #f3faf6; }
+[data-theme="dark"] .audio-prompt-text { color: #9fb3aa; }
+
+/* ---------- LIGHTBOX (déjà sombre) ---------- */
+[data-theme="dark"] .lightbox {
+    background: rgba(5, 30, 22, 0.98);
+}
+
+/* ---------- TRANSITIONS ---------- */
+html, body,
+.navbar, .gallery-filters, .gallery-section,
+.filter-btn, .gallery-card, .btn-load-more,
+footer, #audioPanel, #backToTop {
+    transition: background-color 0.35s ease, color 0.35s ease,
+                border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* ============================================================
+   TOGGLE SWITCH
+   ============================================================ */
+.theme-toggle {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    margin: 0 6px;
+}
+
+.theme-toggle-track {
+    width: 54px;
+    height: 28px;
+    border-radius: 50px;
+    background: rgba(10, 77, 58, 0.1);
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    transition: all 0.4s ease;
+}
+
+.theme-toggle:hover .theme-toggle-track {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.45);
+}
+
+.theme-toggle-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gradient-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    color: var(--primary-green);
+    transform: translateX(0);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 3px 10px rgba(212, 175, 55, 0.55);
+    position: relative;
+}
+
+[data-theme="dark"] .theme-toggle-thumb { transform: translateX(26px); }
+
+.theme-icon-sun,
+.theme-icon-moon {
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+}
+.theme-icon-sun { opacity: 1; transform: scale(1); }
+.theme-icon-moon { opacity: 0; transform: scale(0.5); }
+[data-theme="dark"] .theme-icon-sun { opacity: 0; transform: scale(0.5); }
+[data-theme="dark"] .theme-icon-moon { opacity: 1; transform: scale(1); }
+
+/* Mobile navbar */
+@media (max-width: 991.98px) {
+    .theme-item {
+        display: flex;
+        justify-content: flex-start;
+        padding: 12px 15px;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    [data-theme="dark"] .theme-item {
+        border-bottom-color: rgba(255,255,255,0.06);
+    }
+    .theme-item::before {
+        content: "Thème";
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-dark);
+        margin-right: auto;
+    }
+    [data-theme="dark"] .theme-item::before { color: #e8f1ec; }
+}
+
+
+/* ============================================================
+   PROTECTION ANTI-CAPTURE / ANTI-COPIE
+   ============================================================ */
+
+/* Empêche la sélection, le clic droit, le drag */
+img, video, .gallery-card, .gallery-item {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    pointer-events: auto;
+}
+
+/* Overlay plein écran (message avec logo) */
+.screenshot-shield {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 31, 26, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.screenshot-shield.active {
+    display: flex;
+    opacity: 1;
+}
+
+.shield-content {
+    max-width: 480px;
+    background: linear-gradient(135deg, #0d2b22 0%, #0a1f1a 100%);
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    border-radius: 24px;
+    padding: 40px 32px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
+                0 0 60px rgba(212, 175, 55, 0.15);
+    animation: shieldPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes shieldPop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.shield-logo {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--gradient-gold, linear-gradient(135deg, #d4af37, #b8941f));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+    overflow: hidden;
+    animation: shieldPulse 2s ease-in-out infinite;
+}
+
+@keyframes shieldPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.shield-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.shield-title {
+    font-family: 'Marcellus', serif;
+    font-size: 1.6rem;
+    color: #d4af37;
+    margin: 0 0 12px;
+    letter-spacing: 0.5px;
+}
+
+.shield-text {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+.shield-text strong {
+    color: #d4af37;
+    font-weight: 600;
+}
+
+.shield-brand {
+    display: inline-block;
+    padding: 6px 18px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 50px;
+    color: #d4af37;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Watermark discret (logo D3S) sur les images */
+.image-watermark {
+    position: fixed;
+    bottom: 90px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(10, 31, 26, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 50px;
+    padding: 6px 14px 6px 6px;
+    z-index: 9990;
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+    opacity: 0.9;
+}
+
+.image-watermark img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #d4af37;
+}
+
+.image-watermark span {
+    color: #d4af37;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Effet "image protégée" au survol */
+.gallery-card img,
+.gallery-item img,
+.xassida-section img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+}
+
+.gallery-card::after,
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(212, 175, 55, 0.08) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Mobile : désactive le menu contextuel */
+@media (hover: none) and (pointer: coarse) {
+    img {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .shield-content { padding: 32px 22px; border-radius: 20px; }
+    .shield-logo { width: 80px; height: 80px; margin-bottom: 16px; }
+    .shield-title { font-size: 1.35rem; }
+    .shield-text { font-size: 0.85rem; }
+    .image-watermark { bottom: 80px; left: 15px; padding: 5px 12px 5px 5px; }
+    .image-watermark img { width: 22px; height: 22px; }
+    .image-watermark span { font-size: 0.65rem; }
+}
     </style>
 </head>
 <body>
+    <!-- ============ OVERLAY PROTECTION CAPTURE ============ -->
+<div id="screenshotShield" class="screenshot-shield" aria-hidden="true">
+    <div class="shield-content">
+        <div class="shield-logo">
+            <img src="images/logo.png" alt="Logo Dahira D3S">
+        </div>
+        <h2 class="shield-title">Contenu protégé</h2>
+        <p class="shield-text">
+            Les images de la <strong>Dahira Sope Serigne Saliou</strong> sont protégées.<br>
+            Toute capture ou reproduction est interdite sans autorisation.
+        </p>
+        <div class="shield-brand">D3S • Unité • Foi • Héritage</div>
+    </div>
+</div>
+
+<!-- ============ IMAGE PROTECTION OVERLAY (sur les images) ============ -->
+<div id="imageWatermark" class="image-watermark" aria-hidden="true">
+    <img src="images/logo.png" alt="D3S">
+    <span>© D3S</span>
+</div>
 
     <!-- ============ BOUTON BACK TO TOP ============ -->
     <button id="backToTop" type="button" aria-label="Retour en haut" title="Retour en haut">
@@ -1674,6 +2126,18 @@
                     <li class="nav-item"><a class="nav-link" href="durus.html">Durus</a></li>
                     <li class="nav-item"><a class="nav-link active" href="galerie.html">Galerie</a></li>
                     <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+
+                    <li class="nav-item theme-item ms-lg-3">
+                        <button id="themeToggle" class="theme-toggle" type="button"
+                                aria-label="Changer de thème" title="Mode sombre / clair">
+                            <span class="theme-toggle-track">
+                                <span class="theme-toggle-thumb">
+                                    <i class="fas fa-sun theme-icon-sun"></i>
+                                    <i class="fas fa-moon theme-icon-moon"></i>
+                                </span>
+                            </span>
+                        </button>
+                    </li>
                     
                 </ul>
             </div>
@@ -1845,16 +2309,6 @@
 
             <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="550">
                 <img src="images/thiant12.jpeg" alt="Thiante Annuelle" loading="lazy">
-                <div class="gallery-card-overlay">
-                    <span class="category-badge">Thiante</span>
-                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
-                    <h5>Thiante Annuelle</h5>
-                    <p><i class="far fa-calendar me-1"></i>2026</p>
-                </div>
-            </div>
-
-            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="600">
-                <img src="images/thiant13.jpeg" alt="Thiante Annuelle" loading="lazy">
                 <div class="gallery-card-overlay">
                     <span class="category-badge">Thiante</span>
                     <div class="zoom-icon"><i class="fas fa-expand"></i></div>
@@ -2095,6 +2549,399 @@
 
             <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="800">
                 <img src="images/thiant37.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+            <!-- ============================================
+                THIANTE 01 → 44 (format 2 chiffres)
+                ============================================ -->
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="0">
+                <img src="images/thiant01.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="50">
+                <img src="images/thiant02.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="100">
+                <img src="images/thiant03.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="150">
+                <img src="images/thiant04.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="200">
+                <img src="images/thiant05.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="250">
+                <img src="images/thiant06.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="300">
+                <img src="images/thiant07.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="350">
+                <img src="images/thiant08.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="400">
+                <img src="images/thiant09.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="450">
+                <img src="images/thiant010.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="600">
+                <img src="images/thiant013.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="650">
+                <img src="images/thiant014.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="700">
+                <img src="images/thiant015.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="750">
+                <img src="images/thiant016.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="0">
+                <img src="images/thiant017.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="50">
+                <img src="images/thiant018.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="100">
+                <img src="images/thiant019.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="150">
+                <img src="images/thiant020.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="200">
+                <img src="images/thiant021.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="250">
+                <img src="images/thiant022.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="300">
+                <img src="images/thiant023.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="350">
+                <img src="images/thiant024.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="400">
+                <img src="images/thiant025.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="450">
+                <img src="images/thiant026.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="500">
+                <img src="images/thiant027.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="550">
+                <img src="images/thiant028.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="600">
+                <img src="images/thiant029.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="650">
+                <img src="images/thiant030.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="0">
+                <img src="images/thiant033.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="50">
+                <img src="images/thiant034.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="100">
+                <img src="images/thiant035.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="150">
+                <img src="images/thiant036.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="200">
+                <img src="images/thiant037.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="250">
+                <img src="images/thiant038.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="300">
+                <img src="images/thiant039.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="350">
+                <img src="images/thiant040.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="450">
+                <img src="images/thiant042.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="500">
+                <img src="images/thiant043.jpeg" alt="Thiante Annuelle" loading="lazy">
+                <div class="gallery-card-overlay">
+                    <span class="category-badge">Thiante</span>
+                    <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                    <h5>Thiante Annuelle</h5>
+                    <p><i class="far fa-calendar me-1"></i>2026</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="conference" data-type="image" data-aos="fade-up" data-aos-delay="550">
+                <img src="images/thiant044.jpeg" alt="Thiante Annuelle" loading="lazy">
                 <div class="gallery-card-overlay">
                     <span class="category-badge">Thiante</span>
                     <div class="zoom-icon"><i class="fas fa-expand"></i></div>
@@ -3268,6 +4115,174 @@
     } catch (error) {
         console.error('❌ Erreur initAudioControl:', error);
     }
+})();
+
+(function () {
+    'use strict';
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    if (!toggle) return;
+
+    const STORAGE_KEY = 'd3s-theme';
+
+    const applyTheme = (theme) => {
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem(STORAGE_KEY, theme);
+        toggle.setAttribute('title', theme === 'dark' ? 'Mode clair' : 'Mode sombre');
+        toggle.setAttribute('aria-label', theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre');
+    };
+
+    const current = root.getAttribute('data-theme') || 'light';
+    applyTheme(current);
+
+    toggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        if (!localStorage.getItem(STORAGE_KEY)) applyTheme(e.matches ? 'dark' : 'light');
+    });
+})();
+
+
+/* ============================================================
+   PROTECTION ANTI-CAPTURE / ANTI-COPIE — D3S
+   ============================================================ */
+(function () {
+    'use strict';
+
+    const shield = document.getElementById('screenshotShield');
+    const watermark = document.getElementById('imageWatermark');
+
+    // Afficher l'overlay avec le logo
+    let shieldTimer = null;
+    function showShield(reason) {
+        if (!shield) return;
+        shield.classList.add('active');
+        clearTimeout(shieldTimer);
+        shieldTimer = setTimeout(() => {
+            shield.classList.remove('active');
+        }, 3200);
+    }
+
+    // ===== 1) Détection touche PrintScreen / Impr. écran =====
+    document.addEventListener('keyup', function (e) {
+        if (e.key === 'PrintScreen' || e.keyCode === 44) {
+            showShield('printscreen');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText('Capture bloquée — © Dahira D3S').catch(() => {});
+            }
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        // Windows : Win + Shift + S (Capture d'écran)
+        if (e.metaKey && e.shiftKey && (e.key === 'S' || e.key === 's')) {
+            e.preventDefault();
+            showShield('win+shift+s');
+        }
+        // Mac : Cmd + Shift + 3 / 4 / 5
+        if (e.metaKey && e.shiftKey && (e.key === '3' || e.key === '4' || e.key === '5')) {
+            e.preventDefault();
+            showShield('mac-capture');
+        }
+        // Ctrl + P (impression)
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
+            e.preventDefault();
+            showShield('print');
+        }
+        // Ctrl + S (enregistrer)
+        if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+            e.preventDefault();
+            showShield('save');
+        }
+    });
+
+    // ===== 2) Détection clic droit =====
+    document.addEventListener('contextmenu', function (e) {
+        if (e.target.tagName === 'IMG' || e.target.closest('.gallery-card, .gallery-item, .xassida-section')) {
+            e.preventDefault();
+            showShield('right-click');
+        }
+    });
+
+    // ===== 3) Détection drag & drop des images =====
+    document.addEventListener('dragstart', function (e) {
+        if (e.target.tagName === 'IMG') {
+            e.preventDefault();
+            showShield('drag');
+        }
+    });
+
+    // ===== 4) Détection copie (Ctrl+C / Cmd+C) =====
+    document.addEventListener('copy', function (e) {
+        if (window.getSelection().toString().length > 0) {
+            // Autorise la copie de texte, mais pas des images
+            const sel = window.getSelection();
+            if (sel.anchorNode && sel.anchorNode.parentNode &&
+                sel.anchorNode.parentNode.tagName === 'IMG') {
+                e.preventDefault();
+                showShield('copy');
+            }
+        }
+    });
+
+    // ===== 5) Détection mobile : volume bas + power (Android/iOS) =====
+    // Sur mobile, on ne peut pas bloquer, mais on affiche le watermark
+    // et on détecte la perte de focus (souvent liée à une capture)
+    let blurCount = 0;
+    window.addEventListener('blur', function () {
+        blurCount++;
+        if (blurCount > 1) {
+            showShield('blur');
+        }
+    });
+
+    // ===== 6) Détection touche "Impr écran" sur certains claviers =====
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'PrintScreen' || e.code === 'PrintScreen') {
+            e.preventDefault();
+            showShield('printscreen');
+        }
+    });
+
+    // ===== 7) Protection des images (désactive le menu long press) =====
+    document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('contextmenu', e => e.preventDefault());
+        img.addEventListener('dragstart', e => e.preventDefault());
+        img.addEventListener('selectstart', e => e.preventDefault());
+        // Empêche le "Enregistrer l'image" sur mobile
+        img.style.webkitTouchCallout = 'none';
+        img.style.webkitUserSelect = 'none';
+        img.style.userSelect = 'none';
+    });
+
+    // ===== 8) Watermark : s'affiche uniquement sur les pages avec galerie =====
+    if (watermark) {
+        const hasGallery = document.querySelector('.gallery-card, .gallery-item, .gallery-grid, .xassida-grid');
+        if (!hasGallery) {
+            watermark.style.display = 'none';
+        }
+    }
+
+    // ===== 9) Détection DevTools (bonus) =====
+    let devtoolsOpen = false;
+    setInterval(function () {
+        const threshold = 160;
+        const widthDiff = window.outerWidth - window.innerWidth > threshold;
+        const heightDiff = window.outerHeight - window.innerHeight > threshold;
+        if ((widthDiff || heightDiff) && !devtoolsOpen) {
+            devtoolsOpen = true;
+            document.body.style.filter = 'blur(8px)';
+            showShield('devtools');
+        } else if (!widthDiff && !heightDiff && devtoolsOpen) {
+            devtoolsOpen = false;
+            document.body.style.filter = '';
+        }
+    }, 1000);
+
+    console.log('%c🔒 Protection anti-capture active — Dahira D3S', 'background: #0a4d3a; color: #d4af37; padding: 6px 12px; border-radius: 6px; font-weight: bold;');
 })();
     </script>
 </body>

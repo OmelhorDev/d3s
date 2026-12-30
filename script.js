@@ -25,7 +25,27 @@
         { image: 'images/thiant45.jpeg',   title: 'Thiante Annuelle - Soxna Yii', desc: 'Une famille spirituelle soudée autour de valeurs communes.' },
         { image: 'images/thiant47.jpeg',   title: 'Thiante Annuelle - Soxna Yii', desc: 'Une famille spirituelle soudée autour de valeurs communes.' },
         { image: 'images/thiant48.jpeg',   title: 'Thiante Annuelle - Soxna Yii', desc: 'Une famille spirituelle soudée autour de valeurs communes.' },
-
+        { image: 'images/thiant01.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant04.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant06.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant07.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant08.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant09.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant010.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant012.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant013.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant014.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant015.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant016.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant023.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant025.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant027.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant030.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant033.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant034.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant035.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant040.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant044.jpeg',  title: 'Thiante Annuelle - Soxna Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' }
     ];
 
     const track = document.getElementById('carousel3D');
@@ -240,7 +260,24 @@
         { image: 'images/thiant29.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
         { image: 'images/thiant30.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
         { image: 'images/thiant31.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
-
+        { image: 'images/thiant02.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant03.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant05.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant017.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant018.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant019.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant020.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant021.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant022.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant026.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant028.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant029.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant036.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant037.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant038.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant039.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant042.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' },
+        { image: 'images/thiant043.jpeg',  title: 'Thiante Annuelle - Goor Yalla Yii', desc: 'Une fraternité soudée autour de la foi et du respect.' }
     ];
 
     const track = document.getElementById('carouselGarcons');
@@ -468,3 +505,37 @@
 
     counters.forEach((counter) => observer.observe(counter));
 })();
+
+
+
+//Theme toggle (dark/light mode)
+
+(function () {
+    'use strict';
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    if (!toggle) return;
+
+    const STORAGE_KEY = 'd3s-theme';
+
+    const applyTheme = (theme) => {
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem(STORAGE_KEY, theme);
+        toggle.setAttribute('title', theme === 'dark' ? 'Mode clair' : 'Mode sombre');
+        toggle.setAttribute('aria-label', theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre');
+    };
+
+    const current = root.getAttribute('data-theme') || 'light';
+    applyTheme(current);
+
+    toggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        if (!localStorage.getItem(STORAGE_KEY)) applyTheme(e.matches ? 'dark' : 'light');
+    });
+})();
+
+
