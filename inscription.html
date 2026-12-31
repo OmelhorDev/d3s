@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+
+    <title>Inscription | Dahira Sope Serigne Saliou Kaolack</title>
+    <meta name="description" content="Rejoignez la Dahira Sope Serigne Saliou (D3S) Kaolack. Remplissez le formulaire d'adhésion pour devenir membre.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a4d3a">
+
+    <link rel="canonical" href="https://d3s-kl.vercel.app/inscription.html">
+    <link rel="icon" href="/images/logo.png" type="image/png">
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+        crossorigin="anonymous"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" referrerpolicy="no-referrer">
+
+    <style>
+        /* ============================================================
+           VARIABLES (identiques à index.html)
+           ============================================================ */
+        :root {
+            --primary-green: #0a4d3a;
+            --primary-green-light: #0d5c46;
+            --secondary-green: #1a7a5e;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #e8c458;
+            --accent-blue: #2c5e8a;
+            --text-dark: #1a1a1a;
+            --text-muted: #6c757d;
+            --bg-cream: #faf8f3;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 50px rgba(10, 77, 58, 0.15);
+            --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f4d47c 50%, #d4af37 100%);
+            --gradient-green: linear-gradient(135deg, #0a4d3a 0%, #0d5c46 50%, #1a7a5e 100%);
+        }
+
+        /* ============================================================
+           THÈME SOMBRE — aligné sur la galerie
+           ============================================================ */
+        [data-theme="dark"] {
+            --text-dark: #e8f1ec;
+            --text-muted: #9fb3aa;
+            --bg-cream: #07130f;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+
+            --dark-surface: #0d261e;
+            --dark-surface-2: #0f2f25;
+            --dark-border: rgba(212, 175, 55, 0.18);
+            --dark-border-soft: rgba(255, 255, 255, 0.07);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+        html, body { scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+        * { scrollbar-width: none; -ms-overflow-style: none; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-color: var(--bg-cream);
+            line-height: 1.7;
+            width: 100%;
+            max-width: 100vw;
+            position: relative;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        [data-theme="dark"] body { background-color: #07130f; color: #e8f1ec; }
+
+        h1, h2, h3, h4, h5, .font-serif { font-family: 'Marcellus', serif; font-weight: 400; letter-spacing: 0.5px; }
+        [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+        [data-theme="dark"] h4, [data-theme="dark"] h5 { color: #f3faf6; }
+
+        .font-arabic { font-family: 'Amiri', serif; }
+        img, iframe, video { max-width: 100%; height: auto; }
+
+        .honeypot-field {
+            position: absolute !important;
+            left: -9999px !important;
+            width: 1px !important;
+            height: 1px !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+
+        /* ============================================================
+           NAVBAR (identique à index.html)
+           ============================================================ */
+        .navbar {
+            background-color: white;
+            box-shadow: var(--shadow-sm);
+            padding: 8px 0;
+            transition: all 0.35s ease;
+            border-bottom: 3px solid transparent;
+            border-image: var(--gradient-gold) 1;
+            width: 100%;
+        }
+        [data-theme="dark"] .navbar {
+            background-color: #0b2119;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        .navbar.scrolled { padding: 5px 0; box-shadow: var(--shadow-md); }
+        .navbar .container { padding-left: 12px; padding-right: 12px; }
+        .navbar-brand { display: flex; align-items: center; gap: 8px; max-width: calc(100% - 55px); text-decoration: none; }
+        .brand-logo {
+            width: 45px; height: 45px; min-width: 45px; border-radius: 50%;
+            background: var(--gradient-green); display: flex; align-items: center; justify-content: center;
+            color: var(--accent-gold); font-family: 'Marcellus', serif; font-size: 1rem; font-weight: bold;
+            box-shadow: 0 4px 12px rgba(10, 77, 58, 0.3); border: 2px solid var(--accent-gold);
+            flex-shrink: 0; overflow: hidden;
+        }
+        .brand-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .brand-text { overflow: hidden; min-width: 0; }
+        .brand-text h5 {
+            margin: 0; font-size: 0.85rem; color: var(--primary-green); font-weight: 700;
+            line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        [data-theme="dark"] .brand-text h5 { color: #f3faf6; }
+        .brand-text span {
+            font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.8px; text-transform: uppercase;
+            display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        [data-theme="dark"] .brand-text span { color: #9fb3aa; }
+        .navbar-toggler { border: none; padding: 6px; width: 42px; height: 42px; position: relative; background: transparent; box-shadow: none !important; flex-shrink: 0; }
+        .navbar-toggler:focus { box-shadow: none; }
+        .burger-icon { position: relative; width: 24px; height: 18px; display: inline-block; }
+        .burger-icon span { position: absolute; left: 0; width: 100%; height: 2.5px; background: var(--primary-green); border-radius: 3px; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        [data-theme="dark"] .burger-icon span { background: #e8f1ec; }
+        .burger-icon span:nth-child(1) { top: 0; }
+        .burger-icon span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+        .burger-icon span:nth-child(3) { bottom: 0; }
+        .navbar-toggler[aria-expanded="true"] .burger-icon span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); background: var(--accent-gold); }
+        .navbar-toggler[aria-expanded="true"] .burger-icon span:nth-child(2) { opacity: 0; transform: translateX(-20px); }
+        .navbar-toggler[aria-expanded="true"] .burger-icon span:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-45deg); background: var(--accent-gold); }
+        .nav-link { color: var(--text-dark) !important; font-weight: 500; font-size: 0.9rem; margin: 0 4px; padding: 8px 12px !important; position: relative; transition: color 0.3s; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 4px; left: 50%; transform: translateX(-50%); background: var(--gradient-gold); transition: width 0.3s; }
+        .nav-link:hover::after, .nav-link.active::after { width: 60%; }
+        .nav-link:hover, .nav-link.active { color: var(--primary-green) !important; }
+        [data-theme="dark"] .nav-link { color: #d7e4dc !important; }
+        [data-theme="dark"] .nav-link:hover, [data-theme="dark"] .nav-link.active { color: var(--accent-gold) !important; }
+        [data-theme="dark"] .navbar-collapse {
+            background: #0b2119;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ============================================================
+           BOUTONS (identiques)
+           ============================================================ */
+        .btn-primary-custom {
+            background: var(--gradient-green); color: white; border-radius: 50px; padding: 12px 28px;
+            font-weight: 600; font-size: 0.9rem; transition: all 0.4s ease; border: none;
+            position: relative; overflow: hidden; box-shadow: 0 4px 15px rgba(10, 77, 58, 0.3);
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
+        }
+        .btn-primary-custom::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--gradient-gold); transition: left 0.4s ease; z-index: -1; }
+        .btn-primary-custom:hover { color: var(--primary-green); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); }
+        .btn-primary-custom:hover::before { left: 0; }
+
+        .btn-outline-gold {
+            background: transparent; color: var(--accent-gold); border: 2px solid var(--accent-gold);
+            border-radius: 50px; padding: 10px 26px; font-weight: 600; font-size: 0.9rem;
+            transition: all 0.4s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
+        }
+        .btn-outline-gold:hover { background: var(--accent-gold); color: var(--primary-green); transform: translateY(-3px); }
+
+        /* ============================================================
+           TOGGLE SWITCH (identique galerie)
+           ============================================================ */
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            margin: 0 6px;
+        }
+
+        .theme-toggle-track {
+            width: 54px;
+            height: 28px;
+            border-radius: 50px;
+            background: rgba(10, 77, 58, 0.1);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 3px;
+            transition: all 0.4s ease;
+        }
+        [data-theme="dark"] .theme-toggle-track {
+            background: rgba(212, 175, 55, 0.12);
+        }
+
+        .theme-toggle:hover .theme-toggle-track {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.45);
+        }
+
+        .theme-toggle-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: var(--primary-green);
+            transform: translateX(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.55);
+            position: relative;
+        }
+
+        [data-theme="dark"] .theme-toggle-thumb { transform: translateX(26px); }
+
+        .theme-icon-sun,
+        .theme-icon-moon {
+            position: absolute;
+            transition: opacity 0.3s ease, transform 0.4s ease;
+        }
+        .theme-icon-sun { opacity: 1; transform: scale(1); }
+        .theme-icon-moon { opacity: 0; transform: scale(0.5); }
+        [data-theme="dark"] .theme-icon-sun { opacity: 0; transform: scale(0.5); }
+        [data-theme="dark"] .theme-icon-moon { opacity: 1; transform: scale(1); }
+
+        /* ============================================================
+           HERO INSCRIPTION
+           ============================================================ */
+        .inscription-hero {
+            position: relative; padding: 80px 0 120px;
+            background: linear-gradient(135deg, rgba(10, 77, 58, 0.97) 0%, rgba(13, 92, 70, 0.94) 50%, rgba(26, 122, 94, 0.92) 100%),
+                        url('images/mos2.WEBP') center/cover no-repeat;
+            color: white; overflow: hidden; width: 100%;
+        }
+        [data-theme="dark"] .inscription-hero {
+            background: linear-gradient(135deg, rgba(10, 31, 26, 0.82) 0%, rgba(18, 58, 46, 0.78) 50%, rgba(13, 43, 34, 0.75) 100%),
+                        url('images/mos2.WEBP') center/cover no-repeat;
+            background-blend-mode: multiply;
+        }
+        .inscription-hero::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%;
+            background: radial-gradient(circle at right, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .inscription-hero::after {
+            content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 80px;
+            background: linear-gradient(to top, var(--bg-cream) 0%, transparent 100%);
+            pointer-events: none; z-index: 1;
+        }
+        .inscription-hero .container { position: relative; z-index: 2; }
+        .inscription-hero .badge-hero {
+            display: inline-flex; align-items: center; gap: 6px; background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4); color: var(--accent-gold); padding: 7px 16px;
+            border-radius: 50px; font-size: 0.75rem; font-weight: 500; margin-bottom: 18px; line-height: 1.3;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        }
+        .inscription-hero .badge-hero i { animation: pulseDot 1.5s ease-in-out infinite; }
+        @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+
+        .inscription-hero h1 { font-size: 3rem; line-height: 1.15; margin-bottom: 16px; color: white; text-shadow: 0 2px 20px rgba(0,0,0,0.3); word-wrap: break-word; }
+        .inscription-hero h1 span { background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-style: italic; }
+        .inscription-hero .lead { font-size: 1.05rem; opacity: 0.92; margin-bottom: 0; max-width: 600px; font-weight: 300; }
+        .arabic-calligraphy { position: absolute; bottom: 25px; right: 25px; font-family: 'Amiri', serif; font-size: 2.6rem; color: rgba(212, 175, 55, 0.55); font-weight: 700; z-index: 1; text-shadow: 0 0 30px rgba(212, 175, 55, 0.4); }
+
+        /* ============================================================
+           SECTION FORMULAIRE AVEC FOND IMAGE
+           ============================================================ */
+        .inscription-section {
+            padding: 0 0 80px; position: relative; z-index: 15; margin-top: -70px;
+            background: #f0ede5;
+            transition: background-color 0.35s ease;
+        }
+        [data-theme="dark"] .inscription-section { background: #0a0f0d; }
+
+        .inscription-bg-image {
+            position: absolute; inset: 0; z-index: 0;
+            background: linear-gradient(135deg, rgba(10, 77, 58, 0.96) 0%, rgba(13, 92, 70, 0.92) 50%, rgba(26, 122, 94, 0.90) 100%),
+                        url('images/mos3.WEBP') center/cover no-repeat;
+            opacity: 1; transition: opacity 0.4s ease;
+        }
+        [data-theme="dark"] .inscription-bg-image {
+            background: linear-gradient(135deg, rgba(10, 31, 26, 0.80) 0%, rgba(18, 58, 46, 0.76) 50%, rgba(13, 43, 34, 0.72) 100%),
+                        url('images/mos3.WEBP') center/cover no-repeat;
+            background-blend-mode: multiply;
+        }
+        .inscription-bg-image::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%;
+            background: radial-gradient(circle at right, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .inscription-bg-image::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+            background: linear-gradient(to top, var(--bg-cream) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .inscription-section .container { position: relative; z-index: 2; }
+
+        .inscription-card {
+            background: white; border-radius: 26px; box-shadow: 0 30px 80px rgba(10, 77, 58, 0.25);
+            overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.35s ease; position: relative;
+        }
+        [data-theme="dark"] .inscription-card {
+            background: var(--dark-surface);
+            border-color: var(--dark-border);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+        }
+        .inscription-card::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none; z-index: 0;
+        }
+        .inscription-card > * { position: relative; z-index: 1; }
+
+        .inscription-card-header {
+            background: var(--gradient-green); color: white; padding: 30px 34px;
+            position: relative; overflow: hidden;
+        }
+        .inscription-card-header::before {
+            content: '۞'; position: absolute; top: -25px; right: -25px; font-size: 7rem;
+            color: rgba(212, 175, 55, 0.18); font-family: 'Amiri', serif; pointer-events: none;
+            animation: rotateSlow 30s linear infinite;
+        }
+        @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .inscription-card-header h2 { color: white; font-size: 1.55rem; margin: 0 0 6px; position: relative; z-index: 2; }
+        .inscription-card-header p { margin: 0; font-size: 0.88rem; opacity: 0.9; position: relative; z-index: 2; }
+
+        .inscription-card-body { padding: 34px; background: white; transition: background-color 0.35s ease; }
+        [data-theme="dark"] .inscription-card-body { background: var(--dark-surface); }
+
+        /* ============================================================
+           FORMULAIRE (mêmes classes que index.html)
+           ============================================================ */
+        .form-floating > .form-control,
+        .form-floating > .form-select {
+            border: 1.5px solid #e0e0e0; border-radius: 12px; padding: 16px 18px;
+            height: 56px; font-size: 0.88rem; background: white; transition: all 0.3s;
+        }
+        [data-theme="dark"] .form-floating > .form-control,
+        [data-theme="dark"] .form-floating > .form-select {
+            background: var(--dark-surface-2);
+            border-color: rgba(212, 175, 55, 0.25);
+            color: #e8f1ec;
+        }
+        .form-floating > .form-control:focus,
+        .form-floating > .form-select:focus {
+            border-color: var(--primary-green); box-shadow: 0 0 0 4px rgba(10, 77, 58, 0.1); background: white;
+        }
+        [data-theme="dark"] .form-floating > .form-control:focus,
+        [data-theme="dark"] .form-floating > .form-select:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
+            background: var(--dark-surface-2);
+        }
+        .form-floating > label { padding: 16px 18px; color: var(--text-muted); font-size: 0.83rem; }
+        [data-theme="dark"] .form-floating > label { color: #9fb3aa; }
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label,
+        .form-floating > .form-select ~ label { color: var(--primary-green); font-weight: 500; }
+        [data-theme="dark"] .form-floating > .form-control:focus ~ label,
+        [data-theme="dark"] .form-floating > .form-control:not(:placeholder-shown) ~ label,
+        [data-theme="dark"] .form-floating > .form-select ~ label { color: var(--accent-gold); }
+        .form-floating > textarea.form-control { height: 130px !important; min-height: 130px; }
+        .input-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--accent-gold); z-index: 10; pointer-events: none; font-size: 0.9rem; }
+        .form-check-input:checked { background-color: var(--primary-green); border-color: var(--primary-green); }
+
+        /* ---------- CHECKBOX LISIBLE EN MODE SOMBRE ---------- */
+        .form-check-input {
+            background-color: #fff;
+            border: 1.5px solid #c5c5c5;
+            transition: all 0.3s ease;
+        }
+        [data-theme="dark"] .form-check-input {
+            background-color: var(--dark-surface-2);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+        [data-theme="dark"] .form-check-input:checked {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+        [data-theme="dark"] .form-check-input:focus {
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+            border-color: var(--accent-gold);
+        }
+        /* Label de la checkbox : texte clair en mode sombre */
+        .form-check-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            transition: color 0.35s ease;
+        }
+        [data-theme="dark"] .form-check-label {
+            color: #d7e4dc;
+        }
+        /* Liens dans le label (conditions, confidentialité) */
+        .form-check-label a {
+            color: var(--primary-green);
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        [data-theme="dark"] .form-check-label a {
+            color: var(--accent-gold);
+        }
+        .form-check-label a:hover {
+            text-decoration: underline;
+            color: var(--secondary-green);
+        }
+        [data-theme="dark"] .form-check-label a:hover {
+            color: var(--accent-gold-light);
+        }
+
+        .btn-submit {
+            background: var(--gradient-green); color: white; border: none; border-radius: 50px;
+            padding: 15px 34px; font-weight: 600; font-size: 0.95rem; transition: all 0.4s ease;
+            position: relative; overflow: hidden; width: 100%;
+            box-shadow: 0 8px 25px rgba(10, 77, 58, 0.3);
+        }
+        .btn-submit:hover { color: var(--primary-green); transform: translateY(-3px); box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5); }
+        .btn-submit::before { content: ''; position: absolute; inset: 0; background: var(--gradient-gold); transform: translateX(-100%); transition: transform 0.4s ease; z-index: -1; }
+        .btn-submit:hover::before { transform: translateX(0); }
+        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        .form-control.is-invalid, .form-select.is-invalid { border-color: #dc3545 !important; background-image: none; }
+        .form-control.is-valid, .form-select.is-valid { border-color: #198754 !important; background-image: none; }
+
+        /* ============================================================
+           MESSAGE DE SUCCÈS / ERREUR (mêmes classes)
+           ============================================================ */
+        .success-message { display: none; padding: 0; text-align: center; background: white; }
+        [data-theme="dark"] .success-message { background: var(--dark-surface); }
+        .success-message-inner { padding: 40px 32px 32px; }
+        .success-icon-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 22px; display: flex; align-items: center; justify-content: center; }
+        .success-icon-wrapper::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%); animation: successPulse 2s ease-out infinite; }
+        .success-icon-wrapper::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; border: 2px dashed rgba(212, 175, 55, 0.35); animation: rotateRing 14s linear infinite; }
+        .check-icon {
+            position: relative; z-index: 2; width: 72px; height: 72px; background: var(--gradient-gold);
+            border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+            color: var(--primary-green); font-size: 1.9rem; box-shadow: 0 12px 32px rgba(212, 175, 55, 0.45);
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); border: 3px solid white;
+        }
+        .check-icon i { animation: checkDraw 0.6s ease 0.2s both; }
+        .success-title { font-family: 'Marcellus', serif; font-size: 1.5rem; color: var(--primary-green); margin: 0 0 10px 0; line-height: 1.25; letter-spacing: 0.3px; }
+        [data-theme="dark"] .success-title { color: #f3faf6; }
+        .success-subtitle {
+            display: inline-flex; align-items: center; gap: 6px; background: rgba(25, 135, 84, 0.1);
+            color: #198754; padding: 4px 14px; border-radius: 50px; font-size: 0.72rem;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px;
+        }
+        .success-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; max-width: 460px; margin: 0 auto 24px; }
+        .success-text strong { color: var(--primary-green); font-weight: 600; }
+        [data-theme="dark"] .success-text strong { color: var(--accent-gold); }
+
+        .whatsapp-success-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); border-radius: 20px;
+            padding: 28px 24px; max-width: 480px; margin: 0 auto 24px; text-align: center;
+            border: 2px solid rgba(37, 211, 102, 0.2); box-shadow: 0 10px 30px rgba(37, 211, 102, 0.1);
+            position: relative; overflow: hidden;
+        }
+        [data-theme="dark"] .whatsapp-success-card {
+            background: linear-gradient(135deg, var(--dark-surface) 0%, #132e24 100%);
+            border-color: rgba(37, 211, 102, 0.3);
+        }
+        .whatsapp-success-card::before { content: ''; position: absolute; top: -50px; right: -50px; width: 140px; height: 140px; background: radial-gradient(circle, rgba(37, 211, 102, 0.12) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+        .whatsapp-success-icon {
+            position: relative; width: 72px; height: 72px; margin: 0 auto 16px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 2rem;
+            color: white; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); z-index: 2;
+        }
+        .whatsapp-success-icon::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(37, 211, 102, 0.4); animation: whatsappPulse 2s ease-in-out infinite; }
+        .whatsapp-success-title { font-family: 'Marcellus', serif; font-size: 1.15rem; color: var(--primary-green); margin: 0 0 10px; font-weight: 500; line-height: 1.3; position: relative; z-index: 2; }
+        [data-theme="dark"] .whatsapp-success-title { color: #f3faf6; }
+        .whatsapp-success-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 18px; position: relative; z-index: 2; }
+        [data-theme="dark"] .whatsapp-success-text { color: #c9d8d0; }
+        .whatsapp-success-text strong { color: var(--primary-green); font-weight: 600; }
+        [data-theme="dark"] .whatsapp-success-text strong { color: var(--accent-gold); }
+        .whatsapp-success-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white;
+            padding: 14px 24px; border-radius: 50px; text-decoration: none; font-weight: 700;
+            font-size: 0.92rem; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35); position: relative; overflow: hidden;
+            border: none; cursor: pointer; z-index: 2;
+        }
+        .whatsapp-success-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.6s ease; }
+        .whatsapp-success-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5); color: white; }
+        .whatsapp-success-btn:hover::before { left: 100%; }
+        .whatsapp-success-btn i:first-child { font-size: 1.2rem; }
+        .whatsapp-success-btn i:last-child { font-size: 0.85rem; transition: transform 0.3s ease; }
+        .whatsapp-success-btn:hover i:last-child { transform: translateX(5px); }
+        .whatsapp-success-note { font-size: 0.7rem; color: var(--text-muted); margin: 12px 0 0; display: flex; align-items: center; justify-content: center; gap: 6px; position: relative; z-index: 2; }
+        [data-theme="dark"] .whatsapp-success-note { color: #9fb3aa; }
+        .whatsapp-success-note i { color: #25D366; font-size: 0.75rem; }
+
+        .success-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 0 32px 32px; }
+        .success-actions .btn { min-width: 150px; padding: 12px 26px; border-radius: 50px; font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.35s ease; }
+        .success-actions .btn-close-success { background: transparent; color: var(--primary-green); border: 2px solid rgba(10, 77, 58, 0.15); }
+        [data-theme="dark"] .success-actions .btn-close-success {
+            color: #e8f1ec;
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        .success-actions .btn-close-success:hover { background: var(--primary-green); color: white; border-color: var(--primary-green); transform: translateY(-2px); }
+        [data-theme="dark"] .success-actions .btn-close-success:hover {
+            background: var(--accent-gold);
+            color: var(--primary-green);
+            border-color: var(--accent-gold);
+        }
+
+        .success-info-card {
+            display: flex; align-items: flex-start; gap: 12px; background: rgba(220, 53, 69, 0.06);
+            border: 1px solid rgba(220, 53, 69, 0.2); border-radius: 14px; padding: 16px 18px;
+            max-width: 460px; margin: 0 auto 24px; text-align: left;
+        }
+        [data-theme="dark"] .success-info-card {
+            background: rgba(220, 53, 69, 0.12);
+            border-color: rgba(220, 53, 69, 0.35);
+        }
+        .success-info-card i { color: #dc3545; font-size: 1.1rem; flex-shrink: 0; margin-top: 3px; }
+        .success-info-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
+        [data-theme="dark"] .success-info-card p { color: #d7e4dc; }
+        .success-info-card strong { color: var(--primary-green); font-weight: 600; }
+        [data-theme="dark"] .success-info-card strong { color: var(--accent-gold); }
+
+        .error-icon-wrapper .check-icon { background: linear-gradient(135deg, #dc3545, #e4606d); color: white; }
+        .error-icon-wrapper::before { background: radial-gradient(circle, rgba(220, 53, 69, 0.18) 0%, transparent 70%); }
+        .error-icon-wrapper::after { border-color: rgba(220, 53, 69, 0.3); }
+        .error-title { color: #dc3545; }
+        .error-subtitle { background: rgba(220, 53, 69, 0.1); color: #dc3545; }
+
+        @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 50% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes successPulse { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(1.4); opacity: 0; } }
+        @keyframes checkDraw { 0% { transform: scale(0) rotate(-45deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+        @keyframes whatsappPulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+        @keyframes rotateRing { to { transform: rotate(360deg); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+        /* ============================================================
+           AVANTAGES (sur fond image)
+           ============================================================ */
+        .avantages-section {
+            padding: 80px 0; position: relative; overflow: hidden;
+            background: linear-gradient(135deg, rgba(10, 77, 58, 0.96) 0%, rgba(13, 92, 70, 0.92) 50%, rgba(26, 122, 94, 0.90) 100%),
+                        url('images/mos3.WEBP') center/cover no-repeat;
+        }
+        [data-theme="dark"] .avantages-section {
+            background: linear-gradient(135deg, rgba(10, 31, 26, 0.80) 0%, rgba(18, 58, 46, 0.76) 50%, rgba(13, 43, 34, 0.72) 100%),
+                        url('images/mos3.WEBP') center/cover no-repeat;
+            background-blend-mode: multiply;
+        }
+        .avantages-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100%;
+            background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.18) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .avantages-section .container { position: relative; z-index: 2; }
+        .section-label { display: inline-block; color: var(--accent-gold); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; position: relative; padding-left: 35px; }
+        .section-label::before { content: ''; position: absolute; left: 0; top: 50%; width: 25px; height: 2px; background: var(--accent-gold); }
+        .section-title { font-size: 2.3rem; color: var(--primary-green); margin-bottom: 16px; line-height: 1.2; word-wrap: break-word; }
+        .avantages-section .section-title { color: white; text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+
+        .avantage-card {
+            background: rgba(255, 255, 255, 0.95); padding: 30px 24px; border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25); height: 100%; transition: all 0.4s ease;
+            border: 1px solid rgba(212, 175, 55, 0.25); position: relative; overflow: hidden;
+            text-align: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        }
+        [data-theme="dark"] .avantage-card {
+            background: rgba(13, 38, 30, 0.95);
+            border-color: var(--dark-border);
+        }
+        .avantage-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 0; background: var(--gradient-gold); transition: height 0.4s ease; }
+        .avantage-card:hover::before { height: 100%; }
+        .avantage-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 25px 60px rgba(0,0,0,0.35); border-color: var(--accent-gold); }
+        .avantage-icon {
+            width: 68px; height: 68px; margin: 0 auto 18px;
+            background: linear-gradient(135deg, rgba(10, 77, 58, 0.1) 0%, rgba(212, 175, 55, 0.12) 100%);
+            border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            color: var(--primary-green); font-size: 1.7rem; transition: all 0.4s ease;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+        }
+        [data-theme="dark"] .avantage-icon {
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .avantage-card:hover .avantage-icon { background: var(--gradient-green); color: var(--accent-gold); transform: rotate(-6deg) scale(1.1); border-color: var(--accent-gold); }
+        .avantage-card h4 { font-size: 1.15rem; margin-bottom: 10px; color: var(--primary-green); }
+        [data-theme="dark"] .avantage-card h4 { color: #f3faf6; }
+        .avantage-card p { font-size: 0.86rem; line-height: 1.6; color: var(--text-muted); margin: 0; }
+        [data-theme="dark"] .avantage-card p { color: #c9d8d0; }
+
+        /* ============================================================
+           FOOTER (identique à index.html)
+           ============================================================ */
+        footer { background: linear-gradient(180deg, #083528 0%, #061f17 100%); color: rgba(255,255,255,0.7); padding: 55px 0 25px; position: relative; }
+        [data-theme="dark"] footer { background: linear-gradient(180deg, #05100c 0%, #030b08 100%); }
+        footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-gold); }
+        footer h5 { color: var(--accent-gold); margin-bottom: 18px; font-size: 0.95rem; letter-spacing: 1px; }
+        footer ul { list-style: none; padding: 0; }
+        footer ul li { margin-bottom: 10px; }
+        footer ul li a { color: rgba(255,255,255,0.65); text-decoration: none; transition: all 0.3s; font-size: 0.82rem; }
+        footer ul li a::before { content: '›'; margin-right: 8px; color: var(--accent-gold); }
+        footer ul li a:hover { color: var(--accent-gold); padding-left: 5px; }
+        .social-icons a {
+            display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+            background: rgba(255,255,255,0.06); color: white; border-radius: 50%; margin-right: 6px;
+            margin-bottom: 6px; transition: all 0.4s ease; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .social-icons a:hover { background: var(--gradient-gold); color: var(--primary-green); transform: translateY(-3px); }
+        .newsletter-input { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: white; border-radius: 50px 0 0 50px; padding: 12px 18px; flex: 1; font-size: 0.85rem; }
+        .newsletter-input:focus { background: rgba(255,255,255,0.1); color: white; border-color: var(--accent-gold); box-shadow: none; }
+        .newsletter-input::placeholder { color: rgba(255,255,255,0.5); }
+        .newsletter-btn { background: var(--gradient-gold); color: var(--primary-green); border: none; border-radius: 0 50px 50px 0; padding: 12px 20px; font-weight: 600; transition: all 0.3s; }
+        .footer-credit { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; }
+        .credit-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent-gold); text-decoration: none; font-weight: 600; background: rgba(212, 175, 55, 0.08); padding: 4px 12px; border-radius: 50px; border: 1px solid rgba(212, 175, 55, 0.25); transition: all 0.3s ease; font-size: 0.82rem; }
+        .credit-link i { font-size: 0.7rem; opacity: 0.8; }
+        .credit-link i:last-child { font-size: 0.6rem; opacity: 0.5; }
+        .credit-link:hover { background: var(--gradient-gold); color: var(--primary-green); border-color: var(--accent-gold); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3); }
+        .credit-link:hover i { opacity: 1; }
+
+        /* ============================================================
+           TRANSITIONS GLOBALES (comme galerie)
+           ============================================================ */
+        html, body,
+        .navbar, .inscription-card, .inscription-card-body,
+        .avantage-card, footer, .form-check-label {
+            transition: background-color 0.35s ease, color 0.35s ease,
+                        border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 991px) {
+            .inscription-hero { padding: 60px 0 100px; }
+            .inscription-hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            .navbar-collapse { background: white; padding: 15px; border-radius: 16px; margin-top: 12px; box-shadow: var(--shadow-md); max-height: calc(100vh - 100px); overflow-y: auto; }
+            [data-theme="dark"] .navbar-collapse { background: #0b2119; }
+            .nav-link { padding: 12px 15px !important; border-bottom: 1px solid rgba(0,0,0,0.05); margin: 0; }
+            [data-theme="dark"] .nav-link { border-bottom-color: rgba(255, 255, 255, 0.06); }
+            .nav-link:last-child { border-bottom: none; }
+            .nav-link::after { display: none; }
+            .btn-primary-custom { margin-top: 12px; width: 100%; }
+        }
+
+        @media (max-width: 767px) {
+            .navbar { padding: 6px 0; }
+            .brand-logo { width: 40px; height: 40px; min-width: 40px; font-size: 0.9rem; }
+            .brand-text h5 { font-size: 0.75rem; }
+            .brand-text span { font-size: 0.55rem; }
+            .inscription-hero { padding: 45px 0 90px; }
+            .inscription-hero h1 { font-size: 1.7rem; }
+            .inscription-hero .lead { font-size: 0.88rem; }
+            .arabic-calligraphy { font-size: 1.6rem; bottom: 15px; right: 15px; }
+            .inscription-card-header { padding: 22px 20px; }
+            .inscription-card-header h2 { font-size: 1.2rem; }
+            .inscription-card-body { padding: 22px 18px; }
+            .form-floating > .form-control, .form-floating > .form-select { height: 54px; font-size: 0.88rem; padding: 16px 15px; }
+            .form-floating > label { font-size: 0.82rem; padding: 16px 15px; }
+            .btn-submit { padding: 13px 18px; font-size: 0.88rem; }
+            .section-title { font-size: 1.55rem; }
+            .avantage-card { padding: 24px 18px; }
+            .avantage-icon { width: 56px; height: 56px; font-size: 1.5rem; }
+            .avantage-card h4 { font-size: 1.05rem; }
+            .avantage-card p { font-size: 0.82rem; }
+            .success-message-inner { padding: 28px 18px 20px; }
+            .success-icon-wrapper { width: 78px; height: 78px; margin-bottom: 16px; }
+            .check-icon { width: 58px; height: 58px; font-size: 1.5rem; }
+            .success-title { font-size: 1.15rem; }
+            .whatsapp-success-card { padding: 22px 18px; margin: 0 12px 20px; }
+            .whatsapp-success-icon { width: 60px; height: 60px; font-size: 1.7rem; }
+            .success-actions { padding: 0 18px 20px; flex-direction: column; }
+            .success-actions .btn { width: 100%; min-height: 48px; }
+            footer { padding: 45px 0 20px; text-align: center; }
+            footer h5 { margin-top: 12px; }
+            .social-icons { justify-content: center; display: flex; flex-wrap: wrap; }
+            .newsletter-input { border-radius: 50px; margin-bottom: 8px; width: 100%; }
+            .newsletter-btn { border-radius: 50px; width: 100%; }
+            footer form { flex-direction: column !important; }
+        }
+
+        @media (max-width: 480px) {
+            .inscription-hero { padding: 40px 0 80px; }
+            .inscription-hero h1 { font-size: 1.45rem; }
+            .inscription-hero .lead { font-size: 0.83rem; }
+            .section-title { font-size: 1.4rem; }
+            .brand-text h5 { font-size: 0.7rem; }
+            .brand-logo { width: 38px; height: 38px; min-width: 38px; font-size: 0.85rem; }
+            .avantage-card { padding: 20px 14px; }
+            .avantage-card h4 { font-size: 1rem; }
+            .avantage-card p { font-size: 0.78rem; }
+        }
+
+        @media (max-width: 375px) {
+            .inscription-hero { padding: 35px 0 75px; }
+            .inscription-hero h1 { font-size: 1.25rem; }
+            .section-title { font-size: 1.28rem; }
+            .brand-text h5 { font-size: 0.65rem; }
+            .brand-logo { width: 36px; height: 36px; min-width: 36px; font-size: 0.8rem; }
+            .inscription-card-body { padding: 18px 14px; }
+        }
+
+        /* ============================================================
+           ACCESSIBILITÉ
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+            [data-aos] { opacity: 1 !important; transform: none !important; }
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--accent-gold); outline-offset: 3px; border-radius: 6px;
+        }
+        .btn-primary-custom:focus-visible, .btn-outline-gold:focus-visible, .btn-submit:focus-visible {
+            outline: 3px solid var(--accent-gold); outline-offset: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ NAVBAR (identique à index.html) ============ -->
+    <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-logo"><img src="images/logo.png" alt="Logo D3S" decoding="async"></div>
+                <div class="brand-text">
+                    <h5>Dahira Sope Serigne Saliou</h5>
+                    <span>Unité • Foi • Héritage</span>
+                </div>
+            </a>
+            <div class="d-flex align-items-center ms-auto order-lg-3">
+                <!-- Toggle switch identique à la galerie -->
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Basculer le thème sombre/clair" title="Thème sombre/clair">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-thumb">
+                            <i class="fas fa-sun theme-icon-sun"></i>
+                            <i class="fas fa-moon theme-icon-moon"></i>
+                        </span>
+                    </span>
+                </button>
+                <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                    <span class="burger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse justify-content-end order-lg-2" id="navbarNav">
+                <ul class="navbar-nav align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#apropos">La Dahira</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#evenements">Événements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="durus.html">Durus</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galerie.html">Galerie</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary-custom active" href="inscription.html" aria-current="page">
+                            <i class="fas fa-user-plus me-2"></i>Rejoindre la Dahira
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO INSCRIPTION ============ -->
+    <section class="inscription-hero" id="inscription">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up" data-aos-duration="1000">
+                <div class="badge-hero">
+                    <i class="fas fa-star"></i>
+                    Dahira Sope Serigne Saliou (D3S)
+                </div>
+                <h1>Rejoignez la <span>famille D3S</span></h1>
+                <p class="lead mx-auto">« Unis par la foi, guidés par Serigne Saliou, vers un meilleur demain. »</p>
+            </div>
+            <div class="arabic-calligraphy font-arabic">﷽</div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION FORMULAIRE (fond image) ============ -->
+    <section class="inscription-section">
+        <div class="inscription-bg-image" aria-hidden="true"></div>
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10 col-xl-9" data-aos="fade-up" data-aos-delay="100">
+                    <div class="inscription-card" id="joinContent">
+
+                        <div class="inscription-card-header" id="joinDragHandle">
+                            <h2 id="joinModalLabel"><i class="fas fa-user-plus me-2 text-gold"></i>Rejoindre la Dahira D3S</h2>
+                            <p>Remplissez le formulaire ci-dessous pour devenir membre.</p>
+                        </div>
+
+                        <form id="joinForm" novalidate autocomplete="on">
+                            <div class="inscription-card-body">
+                                <div class="honeypot-field" aria-hidden="true">
+                                    <label for="website_url">Ne pas remplir ce champ</label>
+                                    <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-floating position-relative">
+                                            <input type="text" class="form-control" id="prenom" name="prenom" placeholder="Nom Complet" required minlength="2" maxlength="50" autocomplete="given-name" pattern="^[a-zA-ZÀ-ÿ\s\-']{2,50}$">
+                                            <label for="prenom"><i class="fas fa-user text-gold me-1"></i>Nom Complet *</label>
+                                            <i class="fas fa-check-circle input-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-floating position-relative">
+                                            <input type="tel" class="form-control" id="whatsapp" name="whatsapp" placeholder="WhatsApp" required autocomplete="tel" pattern="^[+]?[0-9\s\-()]{8,20}$" maxlength="20">
+                                            <label for="whatsapp"><i class="fab fa-whatsapp text-gold me-1"></i>Numéro WhatsApp *</label>
+                                            <i class="fas fa-check-circle input-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-floating position-relative">
+                                            <input type="text" class="form-control" id="ville" name="ville" placeholder="Ville" required minlength="2" maxlength="60" autocomplete="address-level2" pattern="^[a-zA-ZÀ-ÿ\s\-']{2,60}$">
+                                            <label for="ville"><i class="fas fa-city text-gold me-1"></i>Ville de résidence *</label>
+                                            <i class="fas fa-check-circle input-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating position-relative">
+                                            <input type="text" class="form-control" id="adresse" name="adresse" placeholder="Adresse" required minlength="5" maxlength="120" autocomplete="street-address">
+                                            <label for="adresse"><i class="fas fa-map-marker-alt text-gold me-1"></i>Adresse complète *</label>
+                                            <i class="fas fa-check-circle input-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating position-relative">
+                                            <input type="text" class="form-control" id="profession" name="profession" placeholder="Profession" required minlength="2" maxlength="80" autocomplete="organization-title">
+                                            <label for="profession"><i class="fas fa-briefcase text-gold me-1"></i>Profession *</label>
+                                            <i class="fas fa-check-circle input-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="conditions" name="conditions" required>
+                                            <label class="form-check-label small" for="conditions">
+                                                J'accepte les <a href="#">conditions d'adhésion</a> et la <a href="#">politique de confidentialité</a> de la Dahira D3S. *
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                    <button type="submit" class="btn-submit" id="submitBtn">
+                                        <i class="fas fa-paper-plane me-2"></i>Envoyer ma demande
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- MESSAGE DE SUCCÈS -->
+                        <div class="success-message" id="successMessage" aria-live="polite">
+                            <div class="success-message-inner">
+                                <div class="success-icon-wrapper">
+                                    <div class="check-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <span class="success-subtitle">
+                                    <i class="fas fa-check-circle"></i> Demande confirmée
+                                </span>
+                                <h4 class="success-title">Bienvenue dans la famille D3S !</h4>
+                                <p class="success-text">
+                                    Barakallahou fik <strong id="successName"></strong> !<br>
+                                    Votre demande d'adhésion a bien été reçue et enregistrée.
+                                </p>
+
+                                <div class="whatsapp-success-card">
+                                    <div class="whatsapp-success-icon">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
+                                    <h5 class="whatsapp-success-title">Rejoignez la communauté</h5>
+                                    <p class="whatsapp-success-text">
+                                        Pour finaliser votre adhésion et recevoir toutes les informations, rejoignez notre <strong>groupe WhatsApp officiel</strong>.
+                                    </p>
+                                    <a href="https://chat.whatsapp.com/Gknhvk7NYQWGbVGyU3GWJN?s=sh&p=a&mlu=4&ilr=4"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="whatsapp-success-btn">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <span>Rejoindre le groupe WhatsApp</span>
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                    <p class="whatsapp-success-note">
+                                        <i class="fas fa-shield-alt"></i>
+                                        Groupe sécurisé et modéré par l'équipe D3S
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="success-actions">
+                                <button type="button" class="btn btn-close-success" id="successCloseBtn">
+                                    <i class="fas fa-times"></i> Fermer
+                                </button>
+                                <button type="button" class="btn btn-primary-custom" id="successShareBtn">
+                                    <i class="fas fa-share-alt"></i> Partager
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- MESSAGE D'ERREUR -->
+                        <div class="success-message" id="errorMessage" aria-live="polite">
+                            <div class="success-message-inner">
+                                <div class="success-icon-wrapper error-icon-wrapper">
+                                    <div class="check-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                </div>
+                                <span class="success-subtitle error-subtitle">
+                                    <i class="fas fa-exclamation-circle"></i> Erreur d'envoi
+                                </span>
+                                <h4 class="success-title error-title">Une erreur est survenue</h4>
+                                <p class="success-text">
+                                    Désolé, votre demande n'a pas pu être envoyée.<br>
+                                    Veuillez réessayer ou nous contacter directement.
+                                </p>
+                                <div class="success-info-card">
+                                    <i class="fas fa-wifi"></i>
+                                    <p>
+                                        Vérifiez votre connexion internet puis réessayez. Si le problème persiste, contactez-nous via <strong>WhatsApp</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="success-actions">
+                                <button type="button" class="btn btn-close-success" id="errorCloseBtn">
+                                    <i class="fas fa-times"></i> Fermer
+                                </button>
+                                <button type="button" class="btn btn-primary-custom" id="errorRetryBtn">
+                                    <i class="fas fa-redo"></i> Réessayer
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ AVANTAGES ============ -->
+    <section class="avantages-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-label">Pourquoi nous rejoindre</span>
+                <h2 class="section-title">Les avantages de la D3S</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="avantage-card">
+                        <div class="avantage-icon"><i class="fas fa-mosque"></i></div>
+                        <h4>Foi & Spiritualité</h4>
+                        <p>Renforcez votre lien avec Allah à travers l'enseignement et la pratique.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="avantage-card">
+                        <div class="avantage-icon"><i class="fas fa-users"></i></div>
+                        <h4>Fraternité</h4>
+                        <p>Une communauté unie, solidaire et bienveillante qui vous accompagne.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="avantage-card">
+                        <div class="avantage-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h4>Formation</h4>
+                        <p>Des enseignements religieux et moraux pour toutes les générations.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="avantage-card">
+                        <div class="avantage-icon"><i class="fas fa-handshake"></i></div>
+                        <h4>Engagement</h4>
+                        <p>Agissez ensemble pour un impact positif dans notre communauté.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER (identique à index.html) ============ -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-lg-4">
+                    <div class="d-flex align-items-center mb-4 justify-content-center justify-content-lg-start">
+                        <div class="brand-logo me-3" style="width: 42px; height: 42px; min-width: 42px; font-size: 0.9rem;">
+                            <img src="images/logo.png" alt="Logo D3S" decoding="async">
+                        </div>
+                        <div>
+                            <h5 class="text-white mb-0" style="font-family: 'Marcellus', serif; font-size: 0.95rem;">Dahira Sope Serigne Saliou</h5>
+                            <small class="text-gold" style="font-size: 0.65rem; letter-spacing: 1px;">UNITÉ • FOI • HÉRITAGE</small>
+                        </div>
+                    </div>
+                    <p class="small mb-4">Unis par la foi, guidés par Serigne Saliou, vers un meilleur demain. Rejoignez notre communauté spirituelle et fraternelle.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Navigation</h5>
+                    <ul>
+                        <li><a href="index.html#accueil">Accueil</a></li>
+                        <li><a href="index.html#apropos">La Dahira</a></li>
+                        <li><a href="index.html#evenements">Événements</a></li>
+                        <li><a href="durus.html">Durus</a></li>
+                        <li><a href="galerie.html">Galerie</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Liens utiles</h5>
+                    <ul>
+                        <li><a href="index.html#contact">Contact</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="small mb-3">Recevez nos actualités et événements directement dans votre boîte mail.</p>
+                    <form class="d-flex flex-column flex-sm-row" id="newsletterForm" novalidate>
+                        <input type="email" class="form-control newsletter-input" placeholder="Votre email" required maxlength="100" aria-label="Votre adresse email">
+                        <button class="btn newsletter-btn" type="submit" aria-label="S'inscrire à la newsletter">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <p class="small mt-3 mb-0"><i class="fas fa-shield-alt text-gold me-2"></i>Vos données sont protégées.</p>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary" style="opacity: 0.2;">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-light small text-center gap-2">
+                <span id="footerYear"></span>
+                <div class="footer-credit">
+                    <span>Fait avec</span>
+                    <i class="fas fa-heart text-gold"></i>
+                    <span>par</span>
+                    <a href="https://ndiogou-ba.vercel.app" target="_blank" rel="noopener noreferrer" class="credit-link">
+                        <i class="fas fa-code"></i>
+                        O_melhor_Dev
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" referrerpolicy="no-referrer"></script>
+
+    <script>
+        // ============ CONFIGURATION EMAILJS ============
+        const EMAILJS_PUBLIC_KEY = 'bh2JC2kzO2do5Ojb7';
+        const EMAILJS_SERVICE_ID = 'service_4h53gqi';
+        const EMAILJS_TEMPLATE_ID = 'template_i7n5mic';
+
+        if (typeof emailjs !== 'undefined') {
+            emailjs.init({
+                publicKey: EMAILJS_PUBLIC_KEY,
+                limitRate: { throttle: 10000 }
+            });
+        }
+
+        // ============ THÈME SOMBRE / CLAIR ============
+        (function initTheme() {
+            const STORAGE_KEY = 'd3s_theme';
+            const html = document.documentElement;
+            const toggle = document.getElementById('themeToggle');
+
+            function applyTheme(theme) {
+                html.setAttribute('data-theme', theme);
+                const themeColor = document.querySelector('meta[name="theme-color"]');
+                if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#07130f' : '#0a4d3a');
+            }
+
+            let saved = null;
+            try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+
+            if (saved === 'dark' || saved === 'light') {
+                applyTheme(saved);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                applyTheme('dark');
+            } else {
+                applyTheme('light');
+            }
+
+            if (toggle) {
+                toggle.addEventListener('click', function() {
+                    const current = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                    const next = current === 'dark' ? 'light' : 'dark';
+                    applyTheme(next);
+                    try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+                });
+            }
+        })();
+
+        // ============ SÉCURITÉ ============
+        function sanitizeInput(str) {
+            if (typeof str !== 'string') return '';
+            return str.replace(/[<>]/g, '').replace(/javascript:/gi, '').replace(/on\w+=/gi, '').trim();
+        }
+
+        function containsSuspiciousContent(str) {
+            const patterns = [/<script/i, /javascript:/i, /on\w+\s*=/i, /<iframe/i, /<embed/i, /<object/i, /eval\(/i, /expression\(/i];
+            return patterns.some(pattern => pattern.test(str));
+        }
+
+        const RATE_LIMIT_KEY = 'd3s_form_last_submit';
+        const RATE_LIMIT_MS = 60000;
+
+        function canSubmitForm() {
+            try {
+                const lastSubmit = localStorage.getItem(RATE_LIMIT_KEY);
+                if (!lastSubmit) return true;
+                return (Date.now() - parseInt(lastSubmit, 10)) >= RATE_LIMIT_MS;
+            } catch (e) { return true; }
+        }
+        function recordSubmit() {
+            try { localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString()); }
+            catch (e) {}
+        }
+        function getRemainingSeconds() {
+            try {
+                const lastSubmit = localStorage.getItem(RATE_LIMIT_KEY);
+                if (!lastSubmit) return 0;
+                const remaining = RATE_LIMIT_MS - (Date.now() - parseInt(lastSubmit, 10));
+                return remaining > 0 ? Math.ceil(remaining / 1000) : 0;
+            } catch (e) { return 0; }
+        }
+
+        // ============ AOS ============
+        AOS.init({ duration: 900, once: true, offset: 80, easing: 'ease-out-cubic' });
+
+        // ============ NAVBAR SCROLL ============
+        $(window).on('scroll', function() {
+            if ($(this).scrollTop() > 50) {
+                $('#mainNav').addClass('scrolled');
+            } else {
+                $('#mainNav').removeClass('scrolled');
+            }
+        });
+
+        // ============ VALIDATION TEMPS RÉEL ============
+        $('#joinForm input, #joinForm select').on('blur input', function() {
+            var $field = $(this);
+            if ($field.attr('type') === 'checkbox' || $field.is('#website_url')) return;
+
+            if (this.checkValidity() && $field.val().trim() !== '') {
+                $field.removeClass('is-invalid').addClass('is-valid');
+            } else if ($field.val() !== '') {
+                $field.removeClass('is-valid').addClass('is-invalid');
+            } else {
+                $field.removeClass('is-valid is-invalid');
+            }
+        });
+
+        // ============ SOUMISSION ============
+        $('#joinForm').on('submit', async function(e) {
+            e.preventDefault();
+
+            const form = this;
+            const $form = $(form);
+            const $submitBtn = $('#submitBtn');
+
+            if ($('#website_url').val() !== '') return false;
+
+            if (!canSubmitForm()) {
+                const remaining = getRemainingSeconds();
+                alert(`Veuillez patienter ${remaining} seconde(s) avant de renvoyer une demande.`);
+                return false;
+            }
+
+            let isValid = true;
+            $form.find('[required]').each(function() {
+                if (!this.checkValidity()) {
+                    isValid = false;
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            if (!isValid) {
+                const $firstInvalid = $form.find('.is-invalid').first();
+                $firstInvalid.focus();
+                $firstInvalid.css('animation', 'shake 0.5s');
+                setTimeout(() => $firstInvalid.css('animation', ''), 500);
+                return false;
+            }
+
+            const rawData = {
+                prenom: $('#prenom').val().trim(),
+                whatsapp: $('#whatsapp').val().trim(),
+                ville: $('#ville').val().trim(),
+                adresse: $('#adresse').val().trim(),
+                profession: $('#profession').val().trim()
+            };
+
+            for (const [key, value] of Object.entries(rawData)) {
+                if (containsSuspiciousContent(value)) {
+                    alert('Contenu non autorisé détecté.');
+                    return false;
+                }
+            }
+
+            const formData = {
+                prenom: sanitizeInput(rawData.prenom),
+                whatsapp: sanitizeInput(rawData.whatsapp),
+                ville: sanitizeInput(rawData.ville),
+                adresse: sanitizeInput(rawData.adresse),
+                profession: sanitizeInput(rawData.profession),
+                date_envoi: new Date().toLocaleString('fr-FR'),
+                user_agent: navigator.userAgent.substring(0, 100)
+            };
+
+            if (typeof emailjs === 'undefined') {
+                alert('Service d\'envoi indisponible.');
+                return false;
+            }
+
+            const originalBtnText = $submitBtn.html();
+            $submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Envoi...').prop('disabled', true);
+
+            try {
+                const response = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formData);
+                console.log('EmailJS Success:', response.status);
+
+                recordSubmit();
+                $('#successName').text(formData.prenom);
+                $form.fadeOut(300, function() { $('#successMessage').fadeIn(400); });
+                $submitBtn.html(originalBtnText).prop('disabled', false);
+            } catch (error) {
+                console.error('EmailJS Error:', error);
+                $form.fadeOut(300, function() { $('#errorMessage').fadeIn(400); });
+                $submitBtn.html(originalBtnText).prop('disabled', false);
+            }
+        });
+
+        // ============ BOUTONS SUCCÈS / ERREUR ============
+        function resetForm() {
+            const form = document.getElementById('joinForm');
+            const $form = $(form);
+            if (form) form.reset();
+            $form.find('.is-invalid, .is-valid').removeClass('is-invalid is-valid');
+            $form.show();
+            $('#successMessage').hide();
+            $('#errorMessage').hide();
+            $('#submitBtn').html('<i class="fas fa-paper-plane me-2"></i>Envoyer ma demande').prop('disabled', false);
+        }
+
+        $('#successCloseBtn').on('click', function() {
+            resetForm();
+            $('html, body').animate({ scrollTop: $('#joinContent').offset().top - 80 }, 600);
+        });
+
+        $('#errorCloseBtn').on('click', function() {
+            resetForm();
+        });
+
+        $('#errorRetryBtn').on('click', function() {
+            resetForm();
+        });
+
+        $('#successShareBtn').on('click', function() {
+            const shareData = {
+                title: 'Dahira Sope Serigne Saliou (D3S)',
+                text: 'Je viens de rejoindre la Dahira D3S. Rejoignez-nous !',
+                url: window.location.origin
+            };
+            if (navigator.share) {
+                navigator.share(shareData).catch(function() {});
+            } else {
+                navigator.clipboard.writeText(window.location.origin).then(function() {
+                    const $btn = $('#successShareBtn');
+                    const original = $btn.html();
+                    $btn.html('<i class="fas fa-check"></i> Lien copié !');
+                    setTimeout(function() { $btn.html(original); }, 2000);
+                }).catch(function() {});
+            }
+        });
+
+        // ============ NEWSLETTER (sécurisée) ============
+        (function initNewsletter() {
+            const NL_RATE_KEY = 'd3s_newsletter_last_submit';
+            const NL_RATE_MS = 60000;
+
+            function canSubmitNewsletter() {
+                try {
+                    const last = localStorage.getItem(NL_RATE_KEY);
+                    if (!last) return true;
+                    return (Date.now() - parseInt(last, 10)) >= NL_RATE_MS;
+                } catch (e) { return true; }
+            }
+            function recordNewsletterSubmit() {
+                try { localStorage.setItem(NL_RATE_KEY, Date.now().toString()); } catch (e) {}
+            }
+
+            $('#newsletterForm').on('submit', function(e) {
+                e.preventDefault();
+                var input = $(this).find('input');
+                var btn = $(this).find('button');
+                var rawEmail = (input.val() || '').trim();
+
+                var email = sanitizeInput(rawEmail);
+
+                if (containsSuspiciousContent(rawEmail)) {
+                    input.addClass('is-invalid');
+                    return;
+                }
+
+                if (!canSubmitNewsletter()) {
+                    input.addClass('is-invalid');
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email) || email.length > 100 || email.length < 5) {
+                    input.addClass('is-invalid');
+                    return;
+                }
+
+                input.removeClass('is-invalid');
+                var originalHtml = btn.html();
+                btn.html('<i class="fas fa-spinner fa-spin"></i>').prop('disabled', true);
+
+                setTimeout(function() {
+                    recordNewsletterSubmit();
+                    btn.html('<i class="fas fa-check"></i>');
+                    input.val('');
+                    setTimeout(function() { btn.html(originalHtml).prop('disabled', false); }, 2000);
+                }, 1000);
+            });
+        })();
+
+        // ============ ANNÉE FOOTER ============
+        (function initFooterYear() {
+            var yearEl = document.getElementById('footerYear');
+            if (yearEl) {
+                yearEl.textContent = '\u00A9 ' + new Date().getFullYear() + ' Dahira Sope Serigne Saliou (D3S). Tous droits réservés.';
+            }
+        })();
+
+        console.log('%c🕌 D3S — Page d\'inscription', 'background: #0a4d3a; color: #d4af37; font-size: 14px; padding: 6px 12px; border-radius: 6px; font-weight: bold;');
+    </script>
+</body>
+</html>

@@ -347,216 +347,148 @@
         
         .top-bar a:hover { color: var(--accent-gold); }
 
-        /* Navbar */
+        /* ============================================================
+           NAVBAR (identique à index.html)
+           ============================================================ */
         .navbar {
             background-color: white;
             box-shadow: var(--shadow-sm);
             padding: 8px 0;
-            transition: all 0.4s ease;
+            transition: all 0.35s ease;
             border-bottom: 3px solid transparent;
             border-image: var(--gradient-gold) 1;
             width: 100%;
         }
-
+        [data-theme="dark"] .navbar {
+            background-color: #0b2119;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
         .navbar.scrolled { padding: 5px 0; box-shadow: var(--shadow-md); }
-
         .navbar .container { padding-left: 12px; padding-right: 12px; }
-
-        .navbar-brand { 
-            display: flex; 
-            align-items: center; 
-            gap: 8px;
-            max-width: calc(100% - 55px);
-            text-decoration: none;
-        }
-
+        .navbar-brand { display: flex; align-items: center; gap: 8px; max-width: calc(100% - 55px); text-decoration: none; }
         .brand-logo {
-            width: 45px;
-            height: 45px;
-            min-width: 45px;
-            border-radius: 50%;
-            background: var(--gradient-green);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-gold);
-            font-family: 'Marcellus', serif;
-            font-size: 1rem;
-            font-weight: bold;
-            box-shadow: 0 4px 12px rgba(10, 77, 58, 0.3);
-            border: 2px solid var(--accent-gold);
-            flex-shrink: 0;
-            overflow: hidden;
+            width: 45px; height: 45px; min-width: 45px; border-radius: 50%;
+            background: var(--gradient-green); display: flex; align-items: center; justify-content: center;
+            color: var(--accent-gold); font-family: 'Marcellus', serif; font-size: 1rem; font-weight: bold;
+            box-shadow: 0 4px 12px rgba(10, 77, 58, 0.3); border: 2px solid var(--accent-gold);
+            flex-shrink: 0; overflow: hidden;
         }
-
-        .brand-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-        }
-
+        .brand-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
         .brand-text { overflow: hidden; min-width: 0; }
-
         .brand-text h5 {
-            margin: 0;
-            font-size: 0.85rem;
-            color: var(--primary-green);
-            font-weight: 700;
-            line-height: 1.2;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            margin: 0; font-size: 0.85rem; color: var(--primary-green); font-weight: 700;
+            line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-
+        [data-theme="dark"] .brand-text h5 { color: #f3faf6; }
         .brand-text span {
-            font-size: 0.6rem;
-            color: var(--text-muted);
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            display: block;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.8px; text-transform: uppercase;
+            display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-
-        .navbar-toggler {
-            border: none;
-            padding: 6px;
-            width: 42px;
-            height: 42px;
-            position: relative;
-            background: transparent;
-            box-shadow: none !important;
-            flex-shrink: 0;
-        }
-
+        [data-theme="dark"] .brand-text span { color: #9fb3aa; }
+        .navbar-toggler { border: none; padding: 6px; width: 42px; height: 42px; position: relative; background: transparent; box-shadow: none !important; flex-shrink: 0; }
         .navbar-toggler:focus { box-shadow: none; }
-
-        .burger-icon {
-            position: relative;
-            width: 24px;
-            height: 18px;
-            display: inline-block;
-        }
-
-        .burger-icon span {
-            position: absolute;
-            left: 0;
-            width: 100%;
-            height: 2.5px;
-            background: var(--primary-green);
-            border-radius: 3px;
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
+        .burger-icon { position: relative; width: 24px; height: 18px; display: inline-block; }
+        .burger-icon span { position: absolute; left: 0; width: 100%; height: 2.5px; background: var(--primary-green); border-radius: 3px; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        [data-theme="dark"] .burger-icon span { background: #e8f1ec; }
         .burger-icon span:nth-child(1) { top: 0; }
         .burger-icon span:nth-child(2) { top: 50%; transform: translateY(-50%); }
         .burger-icon span:nth-child(3) { bottom: 0; }
-
-        .navbar-toggler[aria-expanded="true"] .burger-icon span:nth-child(1) {
-            top: 50%;
-            transform: translateY(-50%) rotate(45deg);
-            background: var(--accent-gold);
-        }
-
-        .navbar-toggler[aria-expanded="true"] .burger-icon span:nth-child(2) {
-            opacity: 0;
-            transform: translateX(-20px);
-        }
-
-        .navbar-toggler[aria-expanded="true"] .burger-icon span:nth-child(3) {
-            bottom: 50%;
-            transform: translateY(50%) rotate(-45deg);
-            background: var(--accent-gold);
-        }
-
-        .nav-link {
-            color: var(--text-dark) !important;
-            font-weight: 500;
-            font-size: 0.9rem;
-            margin: 0 4px;
-            padding: 8px 12px !important;
-            position: relative;
-            transition: color 0.3s;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 4px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--gradient-gold);
-            transition: width 0.3s;
-        }
-
+        .navbar-toggler[aria-expanded="true"] .burger-icon span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); background: var(--accent-gold); }
+        .navbar-toggler[aria-expanded="true"] .burger-icon span:nth-child(2) { opacity: 0; transform: translateX(-20px); }
+        .navbar-toggler[aria-expanded="true"] .burger-icon span:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-45deg); background: var(--accent-gold); }
+        .nav-link { color: var(--text-dark) !important; font-weight: 500; font-size: 0.9rem; margin: 0 4px; padding: 8px 12px !important; position: relative; transition: color 0.3s; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 4px; left: 50%; transform: translateX(-50%); background: var(--gradient-gold); transition: width 0.3s; }
         .nav-link:hover::after, .nav-link.active::after { width: 60%; }
         .nav-link:hover, .nav-link.active { color: var(--primary-green) !important; }
+        [data-theme="dark"] .nav-link { color: #d7e4dc !important; }
+        [data-theme="dark"] .nav-link:hover, [data-theme="dark"] .nav-link.active { color: var(--accent-gold) !important; }
+        [data-theme="dark"] .navbar-collapse {
+            background: #0b2119;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
 
-        /* Buttons */
+        /* ============================================================
+           BOUTONS (identiques)
+           ============================================================ */
         .btn-primary-custom {
-            background: var(--gradient-green);
-            color: white;
-            border-radius: 50px;
-            padding: 12px 28px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.4s ease;
-            border: none;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(10, 77, 58, 0.3);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-align: center;
+            background: var(--gradient-green); color: white; border-radius: 50px; padding: 12px 28px;
+            font-weight: 600; font-size: 0.9rem; transition: all 0.4s ease; border: none;
+            position: relative; overflow: hidden; box-shadow: 0 4px 15px rgba(10, 77, 58, 0.3);
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
         }
-
-        .btn-primary-custom::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--gradient-gold);
-            transition: left 0.4s ease;
-            z-index: -1;
-        }
-
-        .btn-primary-custom:hover {
-            color: var(--primary-green);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
-        }
-
+        .btn-primary-custom::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--gradient-gold); transition: left 0.4s ease; z-index: -1; }
+        .btn-primary-custom:hover { color: var(--primary-green); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); }
         .btn-primary-custom:hover::before { left: 0; }
 
         .btn-outline-gold {
+            background: transparent; color: var(--accent-gold); border: 2px solid var(--accent-gold);
+            border-radius: 50px; padding: 10px 26px; font-weight: 600; font-size: 0.9rem;
+            transition: all 0.4s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
+        }
+        .btn-outline-gold:hover { background: var(--accent-gold); color: var(--primary-green); transform: translateY(-3px); }
+
+        /* ============================================================
+           TOGGLE SWITCH (identique galerie)
+           ============================================================ */
+        .theme-toggle {
             background: transparent;
-            color: var(--accent-gold);
-            border: 2px solid var(--accent-gold);
-            border-radius: 50px;
-            padding: 10px 26px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.4s ease;
+            border: none;
+            padding: 0;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-align: center;
+            margin: 0 6px;
         }
 
-        .btn-outline-gold:hover {
-            background: var(--accent-gold);
-            color: var(--primary-green);
-            transform: translateY(-3px);
+        .theme-toggle-track {
+            width: 54px;
+            height: 28px;
+            border-radius: 50px;
+            background: rgba(10, 77, 58, 0.1);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 3px;
+            transition: all 0.4s ease;
         }
+        [data-theme="dark"] .theme-toggle-track {
+            background: rgba(212, 175, 55, 0.12);
+        }
+
+        .theme-toggle:hover .theme-toggle-track {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.45);
+        }
+
+        .theme-toggle-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: var(--primary-green);
+            transform: translateX(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.55);
+            position: relative;
+        }
+
+        [data-theme="dark"] .theme-toggle-thumb { transform: translateX(26px); }
+
+        .theme-icon-sun,
+        .theme-icon-moon {
+            position: absolute;
+            transition: opacity 0.3s ease, transform 0.4s ease;
+        }
+        .theme-icon-sun { opacity: 1; transform: scale(1); }
+        .theme-icon-moon { opacity: 0; transform: scale(0.5); }
+        [data-theme="dark"] .theme-icon-sun { opacity: 0; transform: scale(0.5); }
+        [data-theme="dark"] .theme-icon-moon { opacity: 1; transform: scale(1); }
 
         /* HERO */
         .hero-section {
@@ -3206,6 +3138,59 @@
     .theme-toggle-thumb { width: 18px; height: 18px; }
     [data-theme="dark"] .theme-toggle-thumb { transform: translateX(22px); }
 }
+/* ============================================================
+   BOUTON NAVBAR "Rejoindre la Dahira" — taille identique à inscription.html
+   ============================================================ */
+.navbar .nav-item .btn-primary-custom {
+    padding: 11px 26px !important;          /* ✅ taille équilibrée (ni trop gros, ni trop petit) */
+    font-size: 0.88rem !important;          /* ✅ lisible */
+    line-height: 1.2 !important;
+    white-space: nowrap !important;         /* ✅ reste sur 1 ligne */
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    gap: 6px;
+    box-shadow: 0 4px 15px rgba(10, 77, 58, 0.3);
+    color: #ffffff !important;              /* ✅ texte blanc */
+    text-decoration: none;
+}
+
+.navbar .nav-item .btn-primary-custom i {
+    color: #ffffff !important;              /* ✅ icône blanche */
+    font-size: 0.85rem;
+    margin-right: 0 !important;             /* neutralise me-2 si présent */
+    transition: color 0.4s ease;
+}
+
+/* Hover : fond doré, texte/icône verts */
+.navbar .nav-item .btn-primary-custom:hover,
+.navbar .nav-item .btn-primary-custom:focus {
+    color: var(--primary-green) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.navbar .nav-item .btn-primary-custom:hover i,
+.navbar .nav-item .btn-primary-custom:focus i {
+    color: var(--primary-green) !important;
+}
+
+/* État actif (page courante) */
+.navbar .nav-item .btn-primary-custom.active {
+    color: #ffffff !important;
+}
+
+/* Mobile : bouton pleine largeur mais compact */
+@media (max-width: 991px) {
+    .navbar .nav-item .btn-primary-custom {
+        width: 100% !important;
+        padding: 12px 20px !important;
+        font-size: 0.88rem !important;
+        margin-top: 10px !important;
+        justify-content: center;
+    }
+}
     </style>
 </head>
 <body>
@@ -3229,51 +3214,44 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
         <div class="container">
-            <a class="navbar-brand" href="#">
-                <div class="brand-logo"><img src="images/logo.png" alt="Logo D3S"></div>
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-logo"><img src="images/logo.png" alt="Logo D3S" decoding="async"></div>
                 <div class="brand-text">
                     <h5>Dahira Sope Serigne Saliou</h5>
                     <span>Unité • Foi • Héritage</span>
                 </div>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="burger-icon">
-                    <span></span>
-                    <span></span>
-                    <span></span> 
-                </span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <div class="d-flex align-items-center ms-auto order-lg-3">
+                <!-- Toggle switch identique à la galerie -->
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Basculer le thème sombre/clair" title="Thème sombre/clair">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-thumb">
+                            <i class="fas fa-sun theme-icon-sun"></i>
+                            <i class="fas fa-moon theme-icon-moon"></i>
+                        </span>
+                    </span>
+                </button>
+                <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                    <span class="burger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse justify-content-end order-lg-2" id="navbarNav">
                 <ul class="navbar-nav align-items-lg-center">
-
-                    <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#apropos">La Dahira</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#evenements">Événements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#apropos">La Dahira</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#evenements">Événements</a></li>
                     <li class="nav-item"><a class="nav-link" href="durus.html">Durus</a></li>
                     <li class="nav-item"><a class="nav-link" href="galerie.html">Galerie</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-
-                    <!-- Toggle thème -->
-                    <li class="nav-item theme-item ms-lg-3">
-                        <button id="themeToggle" class="theme-toggle" type="button"
-                                aria-label="Changer de thème" title="Mode sombre / clair">
-                            <span class="theme-toggle-track">
-                                <span class="theme-toggle-thumb">
-                                    <i class="fas fa-sun theme-icon-sun"></i>
-                                    <i class="fas fa-moon theme-icon-moon"></i>
-                                </span>
-                            </span>
-                        </button>
-                    </li>
-
-                    <!-- CTA -->
-                    <li class="nav-item ms-lg-2">
-                        <button class="btn btn-primary-custom nav-join-btn"
-                                data-bs-toggle="modal" data-bs-target="#joinModal" type="button">
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary-custom active" href="inscription.html" aria-current="page">
                             <i class="fas fa-user-plus me-2"></i>Rejoindre la Dahira
-                        </button>
+                        </a>
                     </li>
-
                 </ul>
             </div>
         </div>
@@ -4073,171 +4051,6 @@
         </style>
     </footer>
 
-    <!-- MODAL FORMULAIRE GLISSABLE -->
-    <div class="modal fade" id="joinModal" tabindex="-1" aria-labelledby="joinModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable" id="joinDialog">
-            <div class="modal-content" id="joinContent">
-                <div class="modal-header" id="joinDragHandle">
-                    <div>
-                        <h5 id="joinModalLabel"><i class="fas fa-user-plus me-2 text-gold"></i>Rejoindre la Dahira D3S</h5>
-                        <p>Remplissez le formulaire ci-dessous pour devenir membre.</p>
-                        <span class="drag-hint"><i class="fas fa-arrows-alt"></i> Glissez l'en-tête pour déplacer</span>
-                    </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                </div>
-
-                <form id="joinForm" novalidate autocomplete="on">
-                    <div class="modal-body">
-                        <div class="honeypot-field" aria-hidden="true">
-                            <label for="website_url">Ne pas remplir ce champ</label>
-                            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
-                        </div>
-
-                        <div class="row g-3">
-                            <div class="col-12 col-md-6">
-                                <div class="form-floating position-relative">
-                                    <input type="text" class="form-control" id="prenom" name="prenom" placeholder="Nom Complet" required minlength="2" maxlength="50" autocomplete="given-name" pattern="^[a-zA-ZÀ-ÿ\s\-']{2,50}$">
-                                    <label for="prenom"><i class="fas fa-user text-gold me-1"></i>Nom Complet *</label>
-                                    <i class="fas fa-check-circle input-icon"></i>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <div class="form-floating position-relative">
-                                    <input type="tel" class="form-control" id="whatsapp" name="whatsapp" placeholder="WhatsApp" required autocomplete="tel" pattern="^[+]?[0-9\s\-()]{8,20}$" maxlength="20">
-                                    <label for="whatsapp"><i class="fab fa-whatsapp text-gold me-1"></i>Numéro WhatsApp *</label>
-                                    <i class="fas fa-check-circle input-icon"></i>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <div class="form-floating position-relative">
-                                    <input type="text" class="form-control" id="ville" name="ville" placeholder="Ville" required minlength="2" maxlength="60" autocomplete="address-level2" pattern="^[a-zA-ZÀ-ÿ\s\-']{2,60}$">
-                                    <label for="ville"><i class="fas fa-city text-gold me-1"></i>Ville de résidence *</label>
-                                    <i class="fas fa-check-circle input-icon"></i>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-floating position-relative">
-                                    <input type="text" class="form-control" id="adresse" name="adresse" placeholder="Adresse" required minlength="5" maxlength="120" autocomplete="street-address">
-                                    <label for="adresse"><i class="fas fa-map-marker-alt text-gold me-1"></i>Adresse complète *</label>
-                                    <i class="fas fa-check-circle input-icon"></i>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-floating position-relative">
-                                    <input type="text" class="form-control" id="profession" name="profession" placeholder="Profession" required minlength="2" maxlength="80" autocomplete="organization-title">
-                                    <label for="profession"><i class="fas fa-briefcase text-gold me-1"></i>Profession *</label>
-                                    <i class="fas fa-check-circle input-icon"></i>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="conditions" name="conditions" required>
-                                    <label class="form-check-label small text-muted" for="conditions">
-                                        J'accepte les <a href="#" class="text-success fw-bold">conditions d'adhésion</a> et la <a href="#" class="text-success fw-bold">politique de confidentialité</a> de la Dahira D3S. *
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
-                            <i class="fas fa-times me-2"></i>Annuler
-                        </button>
-                        <button type="submit" class="btn-submit" id="submitBtn">
-                            <i class="fas fa-paper-plane me-2"></i>Envoyer ma demande
-                        </button>
-                    </div>
-                </form>
-
-                <!-- ============================================================
-                     MESSAGE DE SUCCÈS — VERSION PRO & RESPONSIVE
-                     ============================================================ -->
-                <div class="success-message" id="successMessage">
-                    <div class="success-message-inner">
-                        <div class="success-icon-wrapper">
-                            <div class="check-icon">
-                                <i class="fas fa-check"></i>
-                            </div>
-                        </div>
-                        <span class="success-subtitle">
-                            <i class="fas fa-check-circle"></i> Demande confirmée
-                        </span>
-                        <h4 class="success-title">Bienvenue dans la famille D3S !</h4>
-                        <p class="success-text">
-                            Barakallahou fik <strong id="successName"></strong> !<br>
-                            Votre demande d'adhésion a bien été reçue et enregistrée.
-                        </p>
-
-                        <!-- CARTE WHATSAPP PREMIUM -->
-                        <div class="whatsapp-success-card">
-                            <div class="whatsapp-success-icon">
-                                <i class="fab fa-whatsapp"></i>
-                            </div>
-                            <h5 class="whatsapp-success-title">Rejoignez la communauté</h5>
-                            <p class="whatsapp-success-text">
-                                Pour finaliser votre adhésion et recevoir toutes les informations, rejoignez notre <strong>groupe WhatsApp officiel</strong>.
-                            </p>
-                            <a href="https://chat.whatsapp.com/Gknhvk7NYQWGbVGyU3GWJN?s=sh&p=a&mlu=4&ilr=4" 
-                               target="_blank" 
-                               rel="noopener noreferrer" 
-                               class="whatsapp-success-btn">
-                                <i class="fab fa-whatsapp"></i>
-                                <span>Rejoindre le groupe WhatsApp</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                            <p class="whatsapp-success-note">
-                                <i class="fas fa-shield-alt"></i>
-                                Groupe sécurisé et modéré par l'équipe D3S
-                            </p>
-                        </div>
-                    </div>
-                    <div class="success-actions">
-                        <button type="button" class="btn btn-close-success" data-bs-dismiss="modal">
-                            <i class="fas fa-times"></i> Fermer
-                        </button>
-                        <button type="button" class="btn btn-primary-custom" id="successShareBtn">
-                            <i class="fas fa-share-alt"></i> Partager
-                        </button>
-                    </div>
-                </div>
-
-                <!-- ============================================================
-                     MESSAGE D'ERREUR — VERSION PRO & RESPONSIVE
-                     ============================================================ -->
-                <div class="success-message" id="errorMessage">
-                    <div class="success-message-inner">
-                        <div class="success-icon-wrapper error-icon-wrapper">
-                            <div class="check-icon">
-                                <i class="fas fa-exclamation-triangle"></i>
-                            </div>
-                        </div>
-                        <span class="success-subtitle error-subtitle">
-                            <i class="fas fa-exclamation-circle"></i> Erreur d'envoi
-                        </span>
-                        <h4 class="success-title error-title">Une erreur est survenue</h4>
-                        <p class="success-text">
-                            Désolé, votre demande n'a pas pu être envoyée.<br>
-                            Veuillez réessayer ou nous contacter directement.
-                        </p>
-                        <div class="success-info-card">
-                            <i class="fas fa-wifi"></i>
-                            <p>
-                                Vérifiez votre connexion internet puis réessayez. Si le problème persiste, contactez-nous via <strong>WhatsApp</strong>.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="success-actions">
-                        <button type="button" class="btn btn-close-success" data-bs-dismiss="modal">
-                            <i class="fas fa-times"></i> Fermer
-                        </button>
-                        <button type="button" class="btn btn-primary-custom" onclick="location.reload()">
-                            <i class="fas fa-redo"></i> Réessayer
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     
     <!-- ============ AUDIO FLOTTANT ============ -->
     <div id="audioControl">
