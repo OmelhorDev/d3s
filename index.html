@@ -3191,6 +3191,66 @@
         justify-content: center;
     }
 }
+
+
+        /* ============ POPUP — ADAPTATION THÈME SOMBRE ============ */
+        #welcomePopup {
+            background: rgba(10, 77, 58, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        [data-theme="dark"] #welcomePopup {
+            background: rgba(5, 16, 12, 0.96);
+        }
+
+        #welcomePopup .popup-image-wrapper {
+            border: 3px solid var(--accent-gold);
+            background: white;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+        [data-theme="dark"] #welcomePopup .popup-image-wrapper {
+            background: var(--dark-surface, #0d261e);
+            border-color: var(--accent-gold);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8),
+                        0 0 0 1px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Bandeau titre en mode sombre (optionnel) */
+        #welcomePopup .popup-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 40%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        [data-theme="dark"] #welcomePopup .popup-image-wrapper::after {
+            opacity: 1;
+        }
+
+        #welcomePopup .popup-close {
+            background: var(--gradient-gold);
+            color: var(--primary-green);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        [data-theme="dark"] #welcomePopup .popup-close {
+            background: var(--gradient-gold);
+            color: var(--primary-green);
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+        #welcomePopup .popup-close:hover,
+        #welcomePopup .popup-close:active {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Image : léger ajustement en mode sombre */
+        [data-theme="dark"] #welcomePopup .popup-image-wrapper img {
+            filter: brightness(0.95) contrast(1.05);
+        }
     </style>
 </head>
 <body>
@@ -3202,12 +3262,13 @@
     </button>
 
     <!-- POPUP -->
-    <div id="welcomePopup">
+    <div id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="welcomePopupLabel">
         <div class="popup-image-wrapper">
-            <button class="popup-close" onclick="closeWelcomePopup()" aria-label="Fermer">
+            <span id="welcomePopupLabel" class="visually-hidden">Message de bienvenue</span>
+            <button class="popup-close" id="welcomePopupClose" type="button" aria-label="Fermer le message de bienvenue">
                 <i class="fas fa-times"></i>
             </button>
-            <img src="images/thiant13.jpeg" alt="Bienvenue">
+            <img src="images/thiant13.jpeg" alt="Bienvenue" loading="lazy" decoding="async">
         </div>
     </div>
 
@@ -3287,10 +3348,10 @@
                 </p>
                 
                 <div class="hero-actions" data-aos="fade-up" data-aos-delay="400">
-                    <button class="btn btn-primary-custom btn-lg" data-bs-toggle="modal" data-bs-target="#joinModal" type="button">
+                    <a href="inscription.html" class="btn btn-primary-custom btn-lg">
                         <i class="fas fa-arrow-right me-2"></i>
                         <span>Découvrir la Dahira</span>
-                    </button>
+                    </a>
                     <a href="galerie.html" class="btn btn-outline-gold btn-lg">
                         <span class="play-icon"><i class="fas fa-play"></i></span>
                         <span>Voir la vidéo</span>
@@ -4171,24 +4232,91 @@
             $('html, body').stop().animate({ scrollTop: 0 }, 800, 'swing');
         });
 
-        // ============ POPUP ============
-        function closeWelcomePopup() {
-            $('#welcomePopup').removeClass('active');
-        }
+               // ============ POPUP D'ACCUEIL — JS COMPLET (à chaque rechargement) ============
+        (function initWelcomePopup() {
+            const popup = document.getElementById('welcomePopup');
+            const closeBtn = document.getElementById('welcomePopupClose');
+            if (!popup) return;
 
-        $(window).on('load', function() {
-            setTimeout(function() {
-                $('#welcomePopup').addClass('active');
-            }, 300);
-        });
+            const AUTO_OPEN_DELAY = 300;   // délai en ms avant l'ouverture auto
 
-        $('#welcomePopup').on('click', function(e) {
-            if (e.target === this) closeWelcomePopup();
-        });
+            // ---------- Fonction de fermeture ----------
+            function closeWelcomePopup() {
+                popup.classList.remove('active');
+                document.body.style.overflow = '';   // restaure le scroll
+            }
 
-        $(document).on('keydown', function(e) {
-            if (e.key === 'Escape' && $('#welcomePopup').hasClass('active')) closeWelcomePopup();
-        });
+            // Exposition globale (compatibilité avec l'ancien onclick="closeWelcomePopup()")
+            window.closeWelcomePopup = closeWelcomePopup;
+
+            // ---------- Fonction d'ouverture ----------
+            function openWelcomePopup() {
+                popup.classList.add('active');
+                document.body.style.overflow = 'hidden';   // bloque le scroll pendant l'ouverture
+            }
+
+            // ---------- Ouverture automatique À CHAQUE rechargement ----------
+            // ⚠️ Aucune condition de sessionStorage/localStorage → s'affiche systématiquement
+            window.addEventListener('load', function() {
+                setTimeout(openWelcomePopup, AUTO_OPEN_DELAY);
+            });
+
+            // ---------- Fermeture via le bouton croix (externalisé, CSP-friendly) ----------
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeWelcomePopup();
+                });
+            }
+
+            // ---------- Fermeture via clic sur le fond (overlay) ----------
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) closeWelcomePopup();
+            });
+
+            // ---------- Fermeture via touche Échap ----------
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && popup.classList.contains('active')) {
+                    closeWelcomePopup();
+                }
+            });
+
+            // ---------- Focus trap (accessibilité) ----------
+            popup.addEventListener('keydown', function(e) {
+                if (e.key !== 'Tab') return;
+                if (!popup.classList.contains('active')) return;
+
+                const focusables = popup.querySelectorAll(
+                    'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+                );
+                if (focusables.length === 0) return;
+
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            });
+
+            // ---------- Focus initial sur le bouton de fermeture ----------
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(m) {
+                    if (m.type === 'attributes' && m.attributeName === 'class') {
+                        if (popup.classList.contains('active') && closeBtn) {
+                            setTimeout(function() { closeBtn.focus(); }, 350);
+                        }
+                    }
+                });
+            });
+            observer.observe(popup, { attributes: true });
+
+        })();
 
         // ============ NAVBAR SCROLL ============
         $(window).on('scroll', function() {

@@ -1352,7 +1352,41 @@ html, body,
     border-color: var(--accent-gold);
     box-shadow: 0 0 16px rgba(212, 175, 55, 0.45);
 }
+        /* HERO */
+        .hero-section {
+            position: relative;
+            padding: 70px 0 140px;
+            /* Mode clair : overlay plus sombre (meilleur contraste) */
+            background: linear-gradient(135deg, rgba(10, 77, 58, 0.97) 0%, rgba(13, 92, 70, 0.94) 50%, rgba(26, 122, 94, 0.92) 100%),
+                        url('images/mos2.WEBP') center/cover no-repeat;
+            color: white;
+            overflow: hidden;
+            width: 100%;
+        }
 
+        /* Mode sombre : overlay plus clair (l'image respire) */
+        [data-theme="dark"] .hero-section {
+            background: linear-gradient(135deg, rgba(10, 31, 26, 0.82) 0%, rgba(18, 58, 46, 0.78) 50%, rgba(13, 43, 34, 0.75) 100%),
+                        url('images/mos2.WEBP') center/cover no-repeat;
+            background-blend-mode: multiply;
+        }
+
+                .cta-banner {
+            padding: 60px 0;
+            /* Mode clair : plus sombre */
+            background: linear-gradient(135deg, rgba(10, 77, 58, 0.96) 0%, rgba(13, 92, 70, 0.93) 100%),
+                        url('images/mos3.WEBP') center/cover no-repeat;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Mode sombre : plus clair */
+        [data-theme="dark"] .cta-banner {
+            background: linear-gradient(135deg, rgba(10, 31, 26, 0.80) 0%, rgba(13, 43, 34, 0.76) 100%),
+                        url('images/mos3.WEBP') center/cover no-repeat;
+            background-blend-mode: multiply;
+        }
 .theme-toggle-thumb {
     width: 20px;
     height: 20px;

@@ -38,6 +38,20 @@
     <!-- Animations -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" referrerpolicy="no-referrer">
 
+    <!-- 🔄 ANTI-FLASH : applique le thème avant le rendu (clé d3s-theme) -->
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('d3s-theme');
+                if (saved === 'dark' || saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <style>
         /* ============================================================
            VARIABLES (identiques à index.html)
@@ -268,7 +282,7 @@
         [data-theme="dark"] .theme-icon-moon { opacity: 1; transform: scale(1); }
 
         /* ============================================================
-           HERO INSCRIPTION
+           HERO INSCRIPTION (avec image mos2.WEBP, opacité ajustée)
            ============================================================ */
         .inscription-hero {
             position: relative; padding: 80px 0 120px;
@@ -307,7 +321,7 @@
         .arabic-calligraphy { position: absolute; bottom: 25px; right: 25px; font-family: 'Amiri', serif; font-size: 2.6rem; color: rgba(212, 175, 55, 0.55); font-weight: 700; z-index: 1; text-shadow: 0 0 30px rgba(212, 175, 55, 0.4); }
 
         /* ============================================================
-           SECTION FORMULAIRE AVEC FOND IMAGE
+           SECTION FORMULAIRE — SANS IMAGE DE FOND
            ============================================================ */
         .inscription-section {
             padding: 0 0 80px; position: relative; z-index: 15; margin-top: -70px;
@@ -315,28 +329,6 @@
             transition: background-color 0.35s ease;
         }
         [data-theme="dark"] .inscription-section { background: #0a0f0d; }
-
-        .inscription-bg-image {
-            position: absolute; inset: 0; z-index: 0;
-            background: linear-gradient(135deg, rgba(10, 77, 58, 0.96) 0%, rgba(13, 92, 70, 0.92) 50%, rgba(26, 122, 94, 0.90) 100%),
-                        url('images/mos3.WEBP') center/cover no-repeat;
-            opacity: 1; transition: opacity 0.4s ease;
-        }
-        [data-theme="dark"] .inscription-bg-image {
-            background: linear-gradient(135deg, rgba(10, 31, 26, 0.80) 0%, rgba(18, 58, 46, 0.76) 50%, rgba(13, 43, 34, 0.72) 100%),
-                        url('images/mos3.WEBP') center/cover no-repeat;
-            background-blend-mode: multiply;
-        }
-        .inscription-bg-image::before {
-            content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%;
-            background: radial-gradient(circle at right, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .inscription-bg-image::after {
-            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
-            background: linear-gradient(to top, var(--bg-cream) 0%, transparent 100%);
-            pointer-events: none;
-        }
 
         .inscription-section .container { position: relative; z-index: 2; }
 
@@ -427,7 +419,6 @@
             box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
             border-color: var(--accent-gold);
         }
-        /* Label de la checkbox : texte clair en mode sombre */
         .form-check-label {
             color: var(--text-muted);
             font-size: 0.85rem;
@@ -437,7 +428,6 @@
         [data-theme="dark"] .form-check-label {
             color: #d7e4dc;
         }
-        /* Liens dans le label (conditions, confidentialité) */
         .form-check-label a {
             color: var(--primary-green);
             font-weight: 700;
@@ -580,7 +570,7 @@
         @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 
         /* ============================================================
-           AVANTAGES (sur fond image)
+           AVANTAGES (sur fond image mos3.WEBP, opacité ajustée)
            ============================================================ */
         .avantages-section {
             padding: 80px 0; position: relative; overflow: hidden;
@@ -667,7 +657,7 @@
            ============================================================ */
         html, body,
         .navbar, .inscription-card, .inscription-card-body,
-        .avantage-card, footer, .form-check-label {
+        .avantage-card, footer, .form-check-label, .inscription-section {
             transition: background-color 0.35s ease, color 0.35s ease,
                         border-color 0.35s ease, box-shadow 0.35s ease;
         }
@@ -825,10 +815,8 @@
         </div>
     </section>
 
-    <!-- ============ SECTION FORMULAIRE (fond image) ============ -->
+    <!-- ============ SECTION FORMULAIRE (SANS image de fond) ============ -->
     <section class="inscription-section">
-        <div class="inscription-bg-image" aria-hidden="true"></div>
-
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-lg-10 col-xl-9" data-aos="fade-up" data-aos-delay="100">
@@ -1118,9 +1106,9 @@
             });
         }
 
-        // ============ THÈME SOMBRE / CLAIR ============
+        // ============ THÈME SOMBRE / CLAIR (synchronisé avec toutes les pages — clé d3s-theme) ============
         (function initTheme() {
-            const STORAGE_KEY = 'd3s_theme';
+            const STORAGE_KEY = 'd3s-theme';   /* ✅ tiret (comme galerie.html) */
             const html = document.documentElement;
             const toggle = document.getElementById('themeToggle');
 
@@ -1130,23 +1118,56 @@
                 if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#07130f' : '#0a4d3a');
             }
 
-            let saved = null;
-            try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-
-            if (saved === 'dark' || saved === 'light') {
-                applyTheme(saved);
-            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                applyTheme('dark');
-            } else {
-                applyTheme('light');
+            function getStoredTheme() {
+                try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
             }
 
+            function getPreferredTheme() {
+                const saved = getStoredTheme();
+                if (saved === 'dark' || saved === 'light') return saved;
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+                return 'light';
+            }
+
+            // Applique le thème au chargement
+            applyTheme(getPreferredTheme());
+
+            // Clic sur le toggle : change + enregistre
             if (toggle) {
                 toggle.addEventListener('click', function() {
                     const current = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
                     const next = current === 'dark' ? 'light' : 'dark';
                     applyTheme(next);
                     try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+                });
+            }
+
+            // 🔄 SYNCHRONISATION TEMPS RÉEL entre onglets/pages
+            window.addEventListener('storage', function(e) {
+                if (e.key === STORAGE_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+                    applyTheme(e.newValue);
+                }
+            });
+
+            // 🔄 Au retour sur l'onglet, on relit la clé
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    const saved = getStoredTheme();
+                    if (saved === 'dark' || saved === 'light') {
+                        if (html.getAttribute('data-theme') !== saved) {
+                            applyTheme(saved);
+                        }
+                    }
+                }
+            });
+
+            // 🔄 Suivi de la préférence système si aucune valeur enregistrée
+            if (window.matchMedia) {
+                const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+                mediaQuery.addEventListener('change', function(e) {
+                    if (!getStoredTheme()) {
+                        applyTheme(e.matches ? 'dark' : 'light');
+                    }
                 });
             }
         })();

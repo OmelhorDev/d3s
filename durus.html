@@ -2149,44 +2149,48 @@ html, body,
     <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <div class="brand-logo">
-                    <img src="images/logo.png" alt="Logo Dahira D3S" loading="lazy">
-                </div>
+                <div class="brand-logo"><img src="images/logo.png" alt="Logo D3S" decoding="async"></div>
                 <div class="brand-text">
                     <h5>Dahira Sope Serigne Saliou</h5>
                     <span>Unité • Foi • Héritage</span>
                 </div>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="burger-icon">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <div class="d-flex align-items-center ms-auto order-lg-3">
+                <!-- Toggle switch identique à la galerie -->
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Basculer le thème sombre/clair" title="Thème sombre/clair">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-thumb">
+                            <i class="fas fa-sun theme-icon-sun"></i>
+                            <i class="fas fa-moon theme-icon-moon"></i>
+                        </span>
+                    </span>
+                </button>
+                <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                    <span class="burger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse justify-content-end order-lg-2" id="navbarNav">
                 <ul class="navbar-nav align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#accueil">Accueil</a></li>
                     <li class="nav-item"><a class="nav-link" href="index.html#apropos">La Dahira</a></li>
                     <li class="nav-item"><a class="nav-link" href="index.html#evenements">Événements</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="durus.html">Durus</a></li>
+                    <li class="nav-item"><a class="nav-link" href="durus.html">Durus</a></li>
                     <li class="nav-item"><a class="nav-link" href="galerie.html">Galerie</a></li>
                     <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
-                    <li class="nav-item theme-item ms-lg-3">
-                        <button id="themeToggle" class="theme-toggle" type="button"
-                                aria-label="Changer de thème" title="Mode sombre / clair">
-                            <span class="theme-toggle-track">
-                                <span class="theme-toggle-thumb">
-                                    <i class="fas fa-sun theme-icon-sun"></i>
-                                    <i class="fas fa-moon theme-icon-moon"></i>
-                                </span>
-                            </span>
-                        </button>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary-custom active" href="inscription.html" aria-current="page">
+                            <i class="fas fa-user-plus me-2"></i>Rejoindre la Dahira
+                        </a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
+
 
     <!-- HERO -->
     <section class="durus-hero">
