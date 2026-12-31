@@ -282,7 +282,7 @@
         [data-theme="dark"] .theme-icon-moon { opacity: 1; transform: scale(1); }
 
         /* ============================================================
-           HERO INSCRIPTION (avec image mos2.WEBP, opacité ajustée)
+           HERO INSCRIPTION (avec image thiant9c.jpeg, opacité ajustée)
            ============================================================ */
         .inscription-hero {
             position: relative; padding: 80px 0 120px;
@@ -749,6 +749,34 @@
         }
         .btn-primary-custom:focus-visible, .btn-outline-gold:focus-visible, .btn-submit:focus-visible {
             outline: 3px solid var(--accent-gold); outline-offset: 4px;
+        }
+
+        /* ============ ANTI-ZOOM iOS : font-size ≥ 16px sur les inputs ============ */
+        @media (max-width: 767px) {
+            .form-floating > .form-control,
+            .form-floating > .form-select,
+            .form-control,
+            .form-select,
+            input[type="text"],
+            input[type="tel"],
+            input[type="email"],
+            input[type="password"],
+            input[type="number"],
+            input[type="search"],
+            textarea,
+            select {
+                font-size: 16px !important;   /* ✅ iOS ne zoome plus */
+            }
+
+            .form-floating > label {
+                font-size: 0.88rem !important;
+            }
+
+            .form-floating > .form-control:focus ~ label,
+            .form-floating > .form-control:not(:placeholder-shown) ~ label,
+            .form-floating > .form-select ~ label {
+                font-size: 0.78rem !important;
+            }
         }
     </style>
 </head>
